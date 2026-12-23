@@ -238,6 +238,70 @@ body.case-active .grid{
 
 .case-screen .choice{cursor:default;user-select:none;transition:none}
 .case-screen .crt .quiz-photo{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(.91) contrast(1.05);margin:0}
+/* Brass hardware and a separate circuit-board mode. */
+.case-shell{--case-line:#d8b872;--case-dim:#92cabb;--case-brass:#e9c779}
+.case-lid,.case-controls{box-shadow:0 0 15px #e9c77912,inset 0 0 26px #00241e}
+.case-controls{box-shadow:0 0 15px #e9c77912,inset 0 0 26px #00241e,0 16px 0 -2px #03241c,0 18px 0 0 var(--case-line)}
+.case-screen{border-color:#9bd3c4}
+.case-screen .choice{border-color:#b4ccc0}
+.case-screen .choice b{border-color:#bf9e59;color:var(--gold)}
+.case-screen .slot{border-color:#c4cdb9}
+.case-screen .slot.done{border-color:var(--gold)}
+.case-bridge{background:linear-gradient(0deg,transparent 2px,#d8b872 2px 3px,transparent 3px 5px,#d8b872 5px 6px,transparent 6px)}
+.case-hinge{box-shadow:0 0 5px #f6ce7522}
+.switch-plate{border-color:#90c4b1}
+.switch-light,.case-switch.good .switch-light,.case-switch.bad .switch-light{display:block;width:21px;height:21px;margin:0 auto 1px;border:0;border-radius:50%;background:none;box-shadow:none;color:#f6cb70;filter:drop-shadow(0 0 4px #f6b44988)}
+.switch-light svg{display:block;width:100%;height:100%}
+.case-switch.good .switch-light{color:#8dffbb;filter:drop-shadow(0 0 5px #55ff8f)}
+.case-switch.bad .switch-light{color:#ff7662;filter:drop-shadow(0 0 5px #fa4f47)}
+.case-jail-frame{border-color:#d8b872}
+.case-jail-frame:before,.case-jail-frame:after{background:radial-gradient(circle,transparent 1px,#d8b872 1.5px 2px,transparent 2.5px) center/6px 18px repeat-y}
+.case-jail-frame #jail{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1.6px solid #e8c97e;color:#ffe8b3;background:linear-gradient(145deg,#153b28,#041d15);box-shadow:0 0 8px #f1ca6733,inset 0 0 9px #f1ca671a}
+.case-jail-frame #jail svg{flex:none;width:1em;height:1em;color:#f1ce7b}
+.case-jail-frame #jail:disabled{opacity:.5;filter:saturate(.6)}
+.case-shell.jail-mode,.case-shell.jail-mode *{cursor:url("quiz-assets/skeres_kursors.svg") 2 2,crosshair}
+.case-shell.jail-mode #back-question{cursor:pointer}
+.case-shell.jail-mode .case-screen .hint{border:1.5px solid #c7ac65;background:#17362466;border-radius:10px;padding:13px 15px;margin:13px auto 6px}
+.case-shell.jail-mode .case-screen .hint small{font-size:11px;margin-bottom:8px}
+.case-shell.jail-mode .case-screen .hint-text{font:normal clamp(17px,2.4vw,25px)/1.32 Georgia,serif;color:#fff4d8}
+.case-shell.jail-mode .case-screen h2{margin-bottom:8px}
+.case-shell.jail-mode .case-screen #back-question{font:normal 16px/1.3 Georgia,serif;margin:8px auto 0;padding:5px 10px}
+.case-shell.jail-mode #back-question:disabled{opacity:.4}
+.case-shell.jail-mode .case-screen .code-area{margin-top:20px}
+.case-shell.jail-mode .case-controls{padding:18px 25px 24px}
+.circuit-board{position:relative;border:1.5px solid #4b9d85;border-radius:15px;background:#06281f;overflow:hidden;padding:15px 15px 17px}
+.circuit-board:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.65;background-repeat:repeat-x;background-size:155px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 155 280' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23276856' stroke-width='1.5'%3E%3Cpath d='M13 18v48l36 30v172M48 9v82l38 40v134M88 43v49l42 26v149M130 20v58l-20 24v121'/%3E%3C/g%3E%3Cg fill='%23276856'%3E%3Ccircle cx='13' cy='18' r='3.7'/%3E%3Ccircle cx='48' cy='9' r='3.7'/%3E%3Ccircle cx='88' cy='43' r='3.7'/%3E%3Ccircle cx='130' cy='20' r='3.7'/%3E%3C/g%3E%3C/svg%3E")}
+.circuit-status{position:relative;display:table;margin:0 auto 9px;padding:9px 24px;border:1.5px solid #c7ac65;background:#031c16;border-radius:7px;font:700 15px/1.3 monospace;color:#77f5d0;letter-spacing:1px}
+.circuit-wires{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wire-channel{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 1px 5px;border:0;background:transparent;color:#fff5da;min-width:0;transition:filter .15s;border-radius:8px}
+.wire-channel:hover:enabled,.wire-channel:focus-visible{transform:none;filter:brightness(1.25);outline:1px solid #d8b87288}
+.wire-channel svg{display:block;width:100%;height:clamp(124px,22vh,215px);overflow:visible}
+.wire-number{font:700 clamp(24px,4vw,33px)/1 monospace;color:#fff4d9}
+.wire-channel .wire-cut{display:none}
+.wire-channel.is-cut .wire-whole{display:none}
+.wire-channel.is-cut .wire-cut{display:block}
+.circuit-board.cut-ok .circuit-status{color:#9cffb1;border-color:#96ebad}
+@media(min-width:561px) and (max-height:800px){
+ .case-shell.jail-mode .case-controls{padding:12px 19px 15px}
+ .case-shell.jail-mode .case-screen .code-area{margin-top:10px}
+ .case-shell.jail-mode .case-screen .hint{margin-top:9px;padding:10px 12px}
+ .circuit-board{padding:10px 10px 12px}
+ .circuit-status{padding:7px 15px;font-size:13px;margin-bottom:6px}
+ .wire-channel svg{height:clamp(108px,18vh,143px)}
+}
+@media(max-width:560px){
+ .switch-light,.case-switch.good .switch-light,.case-switch.bad .switch-light{width:17px;height:17px}
+ .case-shell.jail-mode .case-controls{padding:10px 12px 15px}
+ .case-shell.jail-mode .case-screen .hint{margin:8px auto 2px;padding:10px 9px}
+ .case-shell.jail-mode .case-screen .hint-text{font-size:16px}
+ .case-shell.jail-mode .case-screen .code-area{margin-top:10px}
+ .case-shell.jail-mode .case-screen #back-question{font-size:14px}
+ .circuit-board{padding:10px 6px 12px}
+ .circuit-wires{gap:4px}
+ .circuit-status{font-size:11px;letter-spacing:.5px;padding:7px 12px;margin-bottom:6px}
+ .wire-channel svg{height:clamp(104px,19vh,138px)}
+ .wire-number{font-size:23px}
+}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
@@ -392,7 +456,7 @@ function home(){
  render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
@@ -416,15 +480,18 @@ function start(){
 }
 const letters=['A','B','C']
 const screws=['tl','tr','bl','br'].map(pos=>'<span class="case-screw s-'+pos+'" aria-hidden="true"></span>').join('')
-const leverArt='<svg class="switch-art" viewBox="0 0 100 76" fill="none" stroke="#6cf4cf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 51v9c0 11 11 17 25 17s25-6 25-17v-9" fill="#04271e"/><ellipse cx="50" cy="51" rx="25" ry="15" fill="#07392a"/><path d="M33 47v8c0 7 8 11 17 11s17-4 17-11v-8" fill="#03291f"/><ellipse cx="50" cy="47" rx="17" ry="10" fill="#0a4736"/><g class="switch-lever"><path d="M41 12l3.5 31c.4 4 2.2 6 5.5 6s5.1-2 5.5-6L59 12" fill="#0b4132"/><ellipse cx="50" cy="12" rx="9" ry="7" fill="#155e46"/></g></svg>'
+const lampArt='<svg viewBox="82 82 636 636" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="400" cy="400" r="300" stroke-width="26"/><circle cx="400" cy="400" r="235" stroke-width="7"/><circle cx="400" cy="400" r="165" stroke-width="10"/><path stroke-width="7" d="M400 400L310 350M400 400L490 350M400 400L400 505M400 400L320 465M400 400L480 465"/><path stroke-width="26" d="M310 350Q300 420 320 465Q355 462 400 505Q445 462 480 465Q500 420 490 350"/><path stroke-width="23" d="M165 320A248 248 0 0 1 315 168"/><path stroke-width="16" d="M640 490A255 255 0 0 1 505 632"/></g><circle cx="400" cy="400" r="42" fill="#102e22" stroke="currentColor" stroke-width="13"/><circle cx="400" cy="400" r="20" fill="currentColor"/></svg>'
+const unlockArt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V7a5 5 0 0 1 9.5-2.2"/><rect x="4" y="11" width="14" height="10" rx="2"/><path d="M11 15v2"/><circle cx="11" cy="15" r="1"/></svg>'
+const leverArt='<svg class="switch-art" viewBox="0 0 100 76" fill="none" stroke="#e9c779" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 51v9c0 11 11 17 25 17s25-6 25-17v-9" fill="#04271e"/><ellipse cx="50" cy="51" rx="25" ry="15" fill="#07392a"/><path d="M33 47v8c0 7 8 11 17 11s17-4 17-11v-8" fill="#03291f"/><ellipse cx="50" cy="47" rx="17" ry="10" fill="#0a4736"/><g class="switch-lever"><path d="M41 12l3.5 31c.4 4 2.2 6 5.5 6s5.1-2 5.5-6L59 12" fill="#0b4132"/><ellipse cx="50" cy="12" rx="9" ry="7" fill="#155e46"/></g></svg>'
 function begin(){
  clearTimeout(delay);phase='play';end=performance.now()+limit*1000
  document.body.classList.add('case-active')
  render('<div class="case-shell">'+
- '<section class="case-lid">'+screws+'<div class="case-screen"><div class="case-timer"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div></div><div id="question-area"><div id="task"></div><div id="answers" role="list" aria-label="Atbilžu varianti"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div></div></div></section>'+
+ '<section class="case-lid">'+screws+'<div class="case-screen"><div class="case-timer"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div></div><div id="question-area"><div id="task"></div><div id="answers" role="list" aria-label="Atbilžu varianti"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div><button class="link" id="back-question" hidden>Atgriezties pie jautājuma</button></div></div></section>'+
  '<div class="case-bridge" aria-hidden="true"><span class="case-hinge"></span><span class="case-hinge"></span></div>'+
- '<section class="case-controls">'+screws+'<div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light"></span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button id="jail">⚡ Jailbreak</button></div><span class="case-handle" aria-hidden="true"></span></section></div>')
+ '<section class="case-controls">'+screws+'<div id="normal-controls"><div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light">'+lampArt+'</span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button id="jail">'+unlockArt+' Apiet sistēmu</button></div></div><div id="wire-controls" hidden></div><span class="case-handle" aria-hidden="true"></span></section></div>')
  $('#jail').onclick=openJail
+ $('#back-question').onclick=closeJail
  next();update();tick=setInterval(update,50)
 }
 function updateSwitches(){
@@ -444,7 +511,7 @@ function slots(){
 function showProgress(){
  $('#progress').textContent=hits===3?'Kods atšifrēts!':'Cipars '+(hits+1)+' no 3 · '+progress+' / '+REQUIRED+' pareizas atbildes'
  $('#jail').disabled=jailUsed||locked||phase!=='play'
- $('#jail').textContent=jailUsed?'Jailbreak izmantots':'⚡ Jailbreak'
+ $('#jail').innerHTML=unlockArt+(jailUsed?' Apiešana izmantota':' Apiet sistēmu')
  updateSwitches();slots()
 }
 let spin=0
@@ -495,6 +562,22 @@ const puzzles=[
  {hint:'Drošā vada numurs ir 7 reiz 6, mīnus 5.',correct:37,other:[31,39,47]},
  {hint:'Drošā vada numurs ir divu vienādu veselu pozitīvu skaitļu reizinājums.',correct:49,other:[42,50,54]}
 ]
+// The four cable controls are SVG illustrations, with a large keyboard/touch hit area.
+function cableArt(w){
+ const full='M37 33C5 73 43 91 70 115S116 161 89 190'
+ const upper='M37 33C5 73 43 91 63 108',lower='M77 122C103 146 110 166 89 190'
+ const layers=d=>'<path d="'+d+'" stroke="'+w.color+'" stroke-width="20" opacity=".14" fill="none"/><path d="'+d+'" stroke="'+w.color+'" stroke-width="13" opacity=".28" fill="none"/><path d="'+d+'" stroke="'+w.color+'" stroke-width="7" fill="none"/><path d="'+d+'" stroke="#ffffff" stroke-width="1.6" opacity=".55" fill="none"/>'
+ return '<svg viewBox="0 0 126 220" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="116" height="32" rx="6" fill="#041812" stroke="#d8b872" stroke-width="1.5"/><rect x="5" y="185" width="116" height="32" rx="6" fill="#041812" stroke="#d8b872" stroke-width="1.5"/><g class="wire-whole">'+layers(full)+'</g><g class="wire-cut">'+layers(upper)+layers(lower)+'<circle cx="63" cy="108" r="3" fill="#fff5bf"/><circle cx="77" cy="122" r="3" fill="#fff5bf"/></g><rect x="28" y="25" width="18" height="19" rx="3" fill="#a9bfba" stroke="#62766f" stroke-width="2"/><rect x="80" y="179" width="18" height="19" rx="3" fill="#a9bfba" stroke="#62766f" stroke-width="2"/><circle cx="53" cy="206" r="2.7" fill="#d8b872"/><circle cx="65" cy="206" r="2.7" fill="#d8b872"/></svg>'
+}
+function setJailView(active){
+ $('.case-shell').classList.toggle('jail-mode',active)
+ $('#question-area').hidden=active
+ $('#jail-area').hidden=!active
+ $('#normal-controls').hidden=active
+ $('#wire-controls').hidden=!active
+ $('#back-question').hidden=!active
+ $('#back-question').disabled=false
+}
 function openJail(){
  if(phase!=='play'||locked||jailUsed)return
  if(performance.now()>=end)return finish(false)
@@ -503,31 +586,38 @@ function openJail(){
  let p=shuffle(puzzles)[0]
  puzzle={...p,wires:shuffle([p.correct,...p.other]).map((n,i)=>({n,color:['#e86861','#66c9ff','#f4c960','#70d099'][i]}))}
  }
- $('#question-area').hidden=true;$('#jail-area').hidden=false
- $('#jail-area').innerHTML='<div class="tag">Jailbreak</div><h2>Pārgriez drošo vadu</h2><div class="danger">Nepareizs vads = tūlītējs zaudējums</div><div class="hint"><small>Pārtvertā ziņa</small>'+puzzle.hint+'</div><div class="wires">'+puzzle.wires.map(w=>'<button class="wire" data-wire="'+w.n+'" style="--wire:'+w.color+'" aria-label="Pārgriezt vadu '+w.n+'"><span>'+w.n+'</span><span class="wire-track"></span><span>✂ Griezt</span></button>').join('')+'</div><button class="link" id="back-question">Atgriezties pie jautājuma</button>'
- document.querySelectorAll('.wire').forEach(el=>el.onclick=()=>cutWire(+el.dataset.wire))
- $('#back-question').onclick=closeJail
- showProgress()
+ $('#jail-area').innerHTML='<div class="tag">Jailbreak</div><h2>Pārgriez drošo vadu</h2><div class="danger">Nepareizs vads = tūlītējs zaudējums</div><div class="hint"><small>Pārtvertā ziņa</small><div class="hint-text">'+puzzle.hint+'</div></div>'
+ $('#wire-controls').innerHTML='<div class="circuit-board"><div class="circuit-status" role="status">GAIDA GRIEZUMU…</div><div class="circuit-wires">'+puzzle.wires.map(w=>'<button type="button" class="wire-channel" data-wire="'+w.n+'" aria-label="Pārgriezt vadu '+w.n+'">'+cableArt(w)+'<span class="wire-number">'+w.n+'</span></button>').join('')+'</div></div>'
+ document.querySelectorAll('.wire-channel').forEach(el=>el.onclick=()=>cutWire(+el.dataset.wire,el))
+ setJailView(true);showProgress()
 }
 function closeJail(){
  if(phase!=='jail')return
  if(performance.now()>=end)return finish(false)
- phase='play';$('#jail-area').hidden=true;$('#question-area').hidden=false;showProgress()
+ phase='play';setJailView(false);showProgress()
 }
-function cutWire(n){
+function cutWire(n,el){
  if(phase!=='jail'||jailUsed||!puzzle)return
  if(performance.now()>=end)return finish(false)
  jailUsed=true
  if(n!==puzzle.correct)return finish(false,'wire')
  hits++;progress=0;bell(440,660,880)
- if(hits===3)return finish(true)
- phase='play';$('#jail-area').hidden=true;$('#question-area').hidden=false
- next();$('#feedback').textContent='Jailbreak veiksmīgs! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'
+ phase='jail-cut';clearInterval(tick);let left=end-performance.now()
+ if(el)el.classList.add('is-cut')
+ $('.circuit-board').classList.add('cut-ok')
+ $('.circuit-status').textContent='PIEKĻUVE ATĻAUTA'
+ document.querySelectorAll('.wire-channel').forEach(b=>b.disabled=true)
+ $('#back-question').disabled=true;showProgress()
+ delay=setTimeout(()=>{
+  if(hits===3)return finish(true)
+  end=performance.now()+left;phase='play';setJailView(false);next();update();tick=setInterval(update,50)
+  $('#feedback').textContent='Sistēma apieta! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'
+ },reduce?80:450)
 }
 function finish(win,reason='time'){
  clearInterval(tick);clearTimeout(delay);document.body.classList.remove('case-active');phase='end'
  bell(...(win?[523,659,784,1047]:[330,247,165]))
- render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Jailbreak neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
+ render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Sistēmas apiešana neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
  slots();$('.primary').onclick=start;$('.link').onclick=home
 }
 addEventListener('keydown',e=>{if(e.repeat||phase!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;let key=e.key.toUpperCase();let i=/^[123]$/.test(key)?+key-1:letters.indexOf(key);if(i>=0){e.preventDefault();document.querySelectorAll('.case-switch')[i]?.click()}})
