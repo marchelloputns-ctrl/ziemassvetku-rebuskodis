@@ -68,7 +68,7 @@ body.online main{width:min(94%,760px)}
 .code-area{border-top:1px solid #68ffdb33;margin-top:12px;padding-top:10px}
 .code-area .slots{margin:8px auto 10px}
 .slot-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-.slot-wrap .meter{display:flex;gap:4px;width:100%}
+.slot-wrap .meter{display:flex;gap:2px;width:100%}
 .meter span{height:3px;flex:1;background:#ffffff20;border-radius:2px}
 .meter .lit{background:var(--mint);box-shadow:0 0 6px #68ffdb99}
 .slot-wrap.solved .lit{background:var(--gold)}
@@ -205,7 +205,7 @@ bank.push(flags.map(([a,b,c,pattern,ratio=1.5])=>{
 }))
 </script>
 <script>
-const REQUIRED=3
+const REQUIRED=10
 let phase='home',volume=true,ctx,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function bell(...notes){
@@ -224,7 +224,7 @@ function home(){
  render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi ar klikšķi vai taustiņu 1, 2 vai 3.</p><p>Katram ciparam vajag trīs pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi ar klikšķi vai taustiņu 1, 2 vai 3.</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
