@@ -89,6 +89,115 @@ body.online main{width:min(94%,760px)}
 .online .choice{padding:10px 14px}
 @media(max-height:740px){.crt{height:clamp(100px,18vh,150px)}.online .slots{margin:6px auto}.online .slot{font-size:38px}.online h2{font-size:clamp(24px,4vw,32px)}.online .panel{padding:14px}.code-area{margin-top:6px;padding-top:6px}}
 @media(max-width:440px){header,footer{padding:8px 4vw}main{padding:6px 0}.crt{height:120px}.online .choice{padding:8px 10px;font-size:15px}.online h2{font-size:25px}.online .track{margin-bottom:10px}.code-area{margin-top:8px}.wire{padding:10px}}
+/* Flat open case, with the original winter palette and a CRT display. */
+body.case-active main{width:min(96%,880px);padding:4px 0 15px}
+body.case-active header{padding:9px 3vw 5px}
+body.case-active .grid{
+ background-color:#032820;
+ background-image:linear-gradient(90deg,#56e8ba0b 1px,transparent 1px),linear-gradient(#56e8ba0b 1px,transparent 1px),radial-gradient(ellipse at 50% 40%,#00221b00,#00130fa0);
+ background-size:24px 24px,24px 24px,100% 100%;
+ opacity:1
+}
+.case-shell{--case-line:#6cf4cf;--case-dim:#66e8c591;--case-ink:#001e18;position:relative;text-align:center;padding-bottom:19px;color:#fff4d8}
+.case-lid,.case-controls{position:relative;border:2px solid var(--case-line);background:#04261eea;box-shadow:0 0 16px #2effc619,inset 0 0 26px #00241e;isolation:isolate}
+.case-lid{border-radius:29px 29px 8px 8px;padding:20px 24px 18px}
+.case-controls{border-radius:8px 8px 29px 29px;padding:17px 30px 26px;box-shadow:0 0 16px #2effc619,inset 0 0 26px #00241e,0 16px 0 -2px #03241c,0 18px 0 0 var(--case-line)}
+.case-screw{position:absolute;width:15px;height:15px;border:2px solid var(--case-line);border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.case-screw:after{content:'';width:4px;height:4px;border-radius:50%;background:var(--case-line)}
+.s-tl{top:12px;left:12px}.s-tr{top:12px;right:12px}.s-bl{bottom:12px;left:12px}.s-br{bottom:12px;right:12px}
+.case-screen{position:relative;overflow:hidden;border:1.5px solid var(--case-dim);border-radius:clamp(28px,6vw,65px);padding:21px clamp(14px,4vw,36px) 25px;background:radial-gradient(ellipse at 50% 33%,#083c2d,#011e17 78%);box-shadow:inset 0 0 32px #0006}
+.case-screen:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(0deg,#00000011 0 1px,transparent 1px 5px);z-index:2}
+.case-timer{max-width:660px;margin:0 auto}
+.case-timer .track{border:1px solid #68ffdb40;height:11px;margin:6px 0 16px;background:#07523e69}
+.case-timer #bar{border-radius:6px;box-shadow:0 0 10px #68ffdb77;transition:width .12s linear}
+.case-screen .tag{font-size:12px;letter-spacing:2px}
+.case-screen h2{color:#fff3d4;font-size:clamp(25px,3.8vw,38px);line-height:1.12;margin:9px 0 20px;letter-spacing:-.03em;text-shadow:0 0 7px #ddc48f22}
+#question-area{min-height:112px}
+.case-screen #answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.case-screen .choice{display:flex;width:100%;height:100%;min-height:46px;gap:8px;margin:0;padding:9px 10px;background:#05261caa;border:1px solid var(--case-line);border-radius:8px;line-height:1.22;font-size:clamp(13px,1.8vw,17px);font-weight:550;overflow-wrap:anywhere;box-shadow:inset 0 0 8px #0004}
+.case-screen .choice b{flex:none;padding:2px 6px;border-color:var(--case-dim);font-weight:700;font-size:13px;border-radius:5px}
+.case-screen .choice.good{background:#145b3e;border-color:#a1ffb3}
+.case-screen .choice.bad{background:#582320;border-color:#fa7d6a}
+.case-screen #feedback{margin:8px 0 0;min-height:20px;font-size:13px;line-height:1.3}
+.case-screen .code-area{border:0;margin:20px 0 0;padding:0}
+.case-screen .code-area small{font-size:12px;letter-spacing:2px}
+.case-screen .code-area .slots{gap:9px;margin:8px auto 8px}
+.case-screen .slot{clip-path:none;border-radius:10px;border:1.5px solid var(--case-line);width:1.85em;font-size:clamp(36px,6vw,51px);line-height:1.16;background:repeating-linear-gradient(#041c15 0 3px,#0b3529 3px 4px);box-shadow:inset 0 0 12px #51ffd51a}
+.case-screen .slot.done{border-color:var(--gold);color:var(--gold)}
+.case-screen #progress{font-family:monospace;font-size:13px;color:#f7dba4;letter-spacing:.25px}
+.case-screen .crt{height:clamp(135px,23vh,220px);width:100%;margin:0 auto 15px;border-radius:9px;border:1px solid var(--case-dim);background:radial-gradient(ellipse,#163c34,#011810);box-shadow:inset 0 0 21px #0009}
+.case-screen .crt .flag{height:100%;width:auto;max-width:100%;margin:0;filter:saturate(.91) contrast(1.05);box-shadow:0 0 16px #000a}
+.case-screen .crt:after{background:repeating-linear-gradient(0deg,#0005 0 1px,transparent 1px 4px),radial-gradient(ellipse,transparent 45%,#0007)}
+.case-bridge{position:relative;height:9px;margin:0 8px;background:linear-gradient(0deg,transparent 2px,var(--case-dim) 2px 3px,transparent 3px 5px,var(--case-dim) 5px 6px,transparent 6px)}
+.case-hinge{position:absolute;top:-6px;width:86px;height:21px;z-index:4;border:2px solid var(--case-line);background:linear-gradient(90deg,#042b21 0 30%,var(--case-line) 30% 32%,#0b382d 32% 67%,var(--case-line) 67% 69%,#042b21 69%);box-shadow:0 0 5px #69ffcf33}
+.case-hinge:first-child{left:7%}.case-hinge:last-child{right:7%}
+.case-switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:640px;margin:auto}
+.case-switch{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;padding:3px 0 0;background:none;border:0;border-radius:9px;min-width:0;color:#fff4d8;transition:filter .15s,transform .15s}
+.case-switch:hover:enabled,.case-switch:focus-visible{transform:none;filter:brightness(1.28)}
+.switch-light{border:2px solid #f4bf57;box-shadow:0 0 10px #ffae31d9,inset 0 0 5px #ffdf71;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff6bc 10%,#ffb647 45%,#a15e17 75%);margin:0 auto 1px}
+.case-switch:disabled{cursor:default}
+.switch-art{width:clamp(65px,11vw,108px);height:auto;overflow:visible;display:block;margin:0 auto -12px;position:relative;z-index:1}
+.switch-lever{transform-origin:50px 60px;transition:transform .19s}
+.case-switch.pressed .switch-lever{transform:rotate(22deg) translateY(3px)}
+.switch-plate{position:relative;width:min(100%,130px);min-height:50px;border:1.8px solid var(--case-line);border-radius:9px;background:#072b21;display:flex;align-items:center;justify-content:center;font:700 33px/1 Georgia,serif;padding:10px 0 8px;box-shadow:inset 0 0 10px #001a16}
+.switch-plate:before,.switch-plate:after{content:'';position:absolute;top:7px;bottom:7px;width:5px;background:radial-gradient(circle,transparent 1px,var(--case-line) 1.5px 2px,transparent 2.5px) center top/5px 5px no-repeat,radial-gradient(circle,transparent 1px,var(--case-line) 1.5px 2px,transparent 2.5px) center bottom/5px 5px no-repeat}
+.switch-plate:before{left:7px}.switch-plate:after{right:7px}
+.case-switch.good .switch-light{background:#91ffb4;border-color:#d0ffbb;box-shadow:0 0 12px #55ff8f}
+.case-switch.bad .switch-light{background:#f65044;border-color:#ffab8b;box-shadow:0 0 12px #fa4f47}
+.case-switch.good .switch-plate{border-color:#a1ffb3;background:#115136}
+.case-switch.bad .switch-plate{border-color:#fa7d6a;background:#541f1b}
+.case-switch.suspended{opacity:.42}
+.case-jail-frame{position:relative;display:inline-flex;border:1.8px solid var(--case-line);border-radius:13px;padding:5px 16px;margin:22px auto 0;background:#04261d}
+.case-jail-frame:before,.case-jail-frame:after{content:'';position:absolute;top:0;bottom:0;width:6px;background:radial-gradient(circle,transparent 1px,#6cf4cf 1.5px 2px,transparent 2.5px) center/6px 18px repeat-y}
+.case-jail-frame:before{left:5px}.case-jail-frame:after{right:5px}
+.case-jail-frame #jail{font:700 clamp(23px,3.6vw,32px)/1.15 Georgia,serif;letter-spacing:0;border:2px solid #e95b42;border-radius:8px;background:linear-gradient(145deg,#9f291c,#56170f);color:#ffe8b3;padding:10px 27px;box-shadow:0 0 12px #e9543033,inset 0 0 9px #f073422e}
+.case-jail-frame #jail:disabled{filter:saturate(.55);opacity:.55}
+.case-handle{z-index:2;position:absolute;bottom:-27px;left:50%;transform:translateX(-50%);width:150px;height:28px;border:2px solid var(--case-line);border-radius:0 0 20px 20px;background:#05291e;pointer-events:none}
+.case-handle:after{content:'';position:absolute;inset:0 10px 6px;border:1.5px solid var(--case-line);border-top:0;border-radius:0 0 10px 10px;background:#001d16}
+.case-screen #jail-area .wires{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-screen #jail-area .wire{grid-template-columns:26px minmax(0,1fr) 56px;font-size:13px;padding:8px}
+.case-screen #jail-area h2{margin-bottom:10px}
+.case-screen #jail-area .hint{margin:10px auto;padding:10px}
+.case-screen #jail-area .link{margin:4px auto;padding:6px}
+@media(min-height:900px) and (min-width:700px){
+ .case-lid{padding:24px 25px 20px}.case-screen{padding-top:26px;padding-bottom:28px}.case-screen .code-area{margin-top:30px}
+ .case-screen h2{margin:11px 0 28px}.case-screen .choice{min-height:52px}.case-controls{padding-top:25px;padding-bottom:34px}.case-jail-frame{margin-top:28px}
+}
+@media(max-height:780px){
+ .case-lid{padding:14px 18px 12px}.case-screen{padding-top:15px;padding-bottom:16px}
+ .case-screen .tag{font-size:11px}.case-screen h2{margin:8px 0 12px}.case-screen .code-area{margin-top:12px}
+ .case-screen .slot{font-size:clamp(35px,5.4vw,45px)}.case-controls{padding:12px 25px 19px}
+ .switch-art{width:clamp(65px,9vw,86px)}.switch-plate{min-height:43px;font-size:27px}
+ .case-jail-frame{margin-top:15px}.case-jail-frame #jail{padding:9px 23px;font-size:25px}
+ .case-screen .crt{height:clamp(115px,20vh,170px)}
+}
+@media(max-width:560px){
+ body.case-active main{width:calc(100% - 18px);padding-bottom:22px}
+ .case-lid{padding:11px 12px 10px;border-radius:18px 18px 6px 6px}
+ .case-screen{padding:14px 9px 15px;border-radius:26px}
+ .case-screen .tag{font-size:10px;gap:6px}.case-screen .tag:before,.case-screen .tag:after{width:20px}
+ .case-screen h2{font-size:clamp(21px,5.7vw,28px);margin:7px 0 12px}
+ .case-timer .row small{font-size:9px;letter-spacing:.6px}.case-timer .digital{font-size:19px}
+ .case-timer .track{height:8px;margin:5px 0 10px}
+ .case-screen #answers{gap:5px}
+ .case-screen .choice{flex-direction:column;justify-content:center;text-align:center;font-size:12px;gap:4px;padding:6px 4px;min-height:56px;letter-spacing:-.1px}
+ .case-screen .choice b{font-size:11px;padding:1px 4px}
+ .case-screen #feedback{font-size:12px;min-height:17px;margin-top:6px}
+ .case-screen .code-area{margin-top:13px}.case-screen #progress{font-size:11px;letter-spacing:0}
+ .case-screen .slot{font-size:36px;width:1.8em}.case-screen .code-area small{font-size:10px}
+ .case-screen .crt{height:clamp(120px,20vh,156px);margin-bottom:10px}
+ .case-controls{padding:13px 22px 19px;border-radius:6px 6px 18px 18px}
+ .case-switches{gap:9px}.switch-art{width:69px}.switch-light{width:14px;height:14px}
+ .switch-plate{min-height:42px;width:90px;font-size:26px}
+ .case-jail-frame{margin-top:15px}.case-jail-frame #jail{padding:7px 17px;font-size:24px}
+ .case-screw{width:10px;height:10px;border-width:1px}.case-screw:after{width:3px;height:3px}
+ .s-tl{top:5px;left:5px}.s-tr{top:5px;right:5px}.s-bl{bottom:5px;left:5px}.s-br{bottom:5px;right:5px}
+ .case-hinge{width:48px;height:16px;top:-3px}.case-handle{width:110px;height:23px;bottom:-23px}
+ .case-screen #jail-area .wires{grid-template-columns:1fr;gap:5px}
+ .case-screen #jail-area .wire{min-height:34px;padding:5px 8px}
+ .case-screen #jail-area .hint{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.case-shell *{transition:none!important;animation:none!important}}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
@@ -218,13 +327,13 @@ function bell(...notes){
 $('#audio').onclick=()=>{volume=!volume;$('#audio').textContent=volume?'♫  Skaņa ieslēgta':'♫  Skaņa izslēgta';bell(660)}
 function render(html){app.innerHTML=html}
 function home(){
- document.body.classList.remove('online');phase='home';clearInterval(tick);clearTimeout(delay)
+ document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
  $('#settings').hidden=false
  let flake='<svg width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.5">'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 0V-45M-8 -34L0 -26 8 -34M-12 -26L0 -15 12 -26M0 -16L14 -8"/><circle cy="-46" r="2"/><path d="M0 -6L5 -12 0 -18 -5 -12Z"/></g>').join('')+'</svg>'
  render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi ar klikšķi vai taustiņu 1, 2 vai 3.</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi ar slēdzi, klikšķi vai taustiņu A, B, C (arī 1, 2, 3).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
@@ -234,7 +343,7 @@ $('#settings').onclick=()=>{
  modal.querySelector('.link').onclick=()=>modal.close();modal.showModal()
 }
 function start(){
- document.body.classList.add('online');phase='intro';$('#settings').hidden=true
+ document.body.classList.remove('case-active');document.body.classList.add('online');phase='intro';$('#settings').hidden=true
  code=custom||String(Math.floor(Math.random()*1000)).padStart(3,'0')
  let groups=bank.map(shuffle)
  deck=shuffle([groups[0].pop(),groups[3].pop(),groups[Math.random()<.65?1:2].pop()])
@@ -245,11 +354,26 @@ function start(){
  function log(){if(i===3)return begin();$('pre').textContent+=lines[i++]+'\n';delay=setTimeout(log,reduce?100:630)}
  log();app.querySelector('button').onclick=begin
 }
+const letters=['A','B','C']
+const screws=['tl','tr','bl','br'].map(pos=>'<span class="case-screw s-'+pos+'" aria-hidden="true"></span>').join('')
+const leverArt='<svg class="switch-art" viewBox="0 0 100 76" fill="none" stroke="#6cf4cf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 51v9c0 11 11 17 25 17s25-6 25-17v-9" fill="#04271e"/><ellipse cx="50" cy="51" rx="25" ry="15" fill="#07392a"/><path d="M33 47v8c0 7 8 11 17 11s17-4 17-11v-8" fill="#03291f"/><ellipse cx="50" cy="47" rx="17" ry="10" fill="#0a4736"/><g class="switch-lever"><path d="M41 12l3.5 31c.4 4 2.2 6 5.5 6s5.1-2 5.5-6L59 12" fill="#0b4132"/><ellipse cx="50" cy="12" rx="9" ry="7" fill="#155e46"/></g></svg>'
 function begin(){
  clearTimeout(delay);phase='play';end=performance.now()+limit*1000
- render('<div class="panel"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div><div id="question-area"><div id="task"></div><div id="answers"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div><button id="jail">⚡ Jailbreak</button></div></div>')
+ document.body.classList.add('case-active')
+ render('<div class="case-shell">'+
+ '<section class="case-lid">'+screws+'<div class="case-screen"><div class="case-timer"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div></div><div id="question-area"><div id="task"></div><div id="answers"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div></div></div></section>'+
+ '<div class="case-bridge" aria-hidden="true"><span class="case-hinge"></span><span class="case-hinge"></span></div>'+
+ '<section class="case-controls">'+screws+'<div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light"></span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button id="jail">⚡ Jailbreak</button></div><span class="case-handle" aria-hidden="true"></span></section></div>')
  $('#jail').onclick=openJail
  next();update();tick=setInterval(update,50)
+}
+function updateSwitches(){
+ document.querySelectorAll('.case-switch').forEach((el,i)=>{
+  el.disabled=locked||phase!=='play'
+  el.classList.toggle('suspended',phase==='jail')
+  el.setAttribute('aria-label','Atbilde '+letters[i]+': '+question.a[order[i]])
+  el.onclick=()=>answer(i)
+ })
 }
 function slots(){
  $('.slots').innerHTML=Array.from(code,(d,i)=>{
@@ -261,7 +385,7 @@ function showProgress(){
  $('#progress').textContent=hits===3?'Kods atšifrēts!':'Cipars '+(hits+1)+' no 3 · '+progress+' / '+REQUIRED+' pareizas atbildes'
  $('#jail').disabled=jailUsed||locked||phase!=='play'
  $('#jail').textContent=jailUsed?'Jailbreak izmantots':'⚡ Jailbreak'
- slots()
+ updateSwitches();slots()
 }
 let spin=0
 function update(){
@@ -274,9 +398,9 @@ function update(){
 }
 function drawQuestion(){
  $('#task').innerHTML='<div class="tag">'+question.cat+'</div><h2>'+question.q+'</h2>'+(question.img?'<div class="crt">'+question.img+'</div>':'')
- $('#answers').innerHTML=order.map((n,i)=>'<button class="choice"><b>'+(i+1)+'</b>'+question.a[n]+'</button>').join('')
+ $('#answers').innerHTML=order.map((n,i)=>'<button class="choice"><b>'+letters[i]+'</b><span>'+question.a[n]+'</span></button>').join('')
  $('#feedback').textContent=''
- document.querySelectorAll('.choice').forEach((el,i)=>el.onclick=()=>answer(i));showProgress()
+ document.querySelectorAll('.choice').forEach((el,i)=>el.onclick=()=>answer(i));document.querySelectorAll('.case-switch').forEach(el=>el.classList.remove('good','bad','pressed'));showProgress()
 }
 function next(){
  if(index>=deck.length){index=0;deck=shuffle(deck)}
@@ -288,6 +412,7 @@ function answer(i){
  locked=true
  let ok=order[i]===0
  document.querySelectorAll('.choice').forEach((el,j)=>{el.disabled=true;if(order[j]===0)el.classList.add('good');else if(i===j)el.classList.add('bad')})
+ document.querySelectorAll('.case-switch').forEach((el,j)=>{if(j===i)el.classList.add('pressed');if(order[j]===0)el.classList.add('good');else if(i===j)el.classList.add('bad')})
  if(ok){progress++;if(progress===REQUIRED){hits++;progress=0}bell(659,988)}else bell(196,147)
  $('#feedback').textContent=ok?'Pareizi! +5 s':'Nepareizi! −10 s · Pareizi — '+question.a[0]
  $('#feedback').style.color=ok?'var(--mint)':'#ffb3a5'
@@ -341,11 +466,11 @@ function cutWire(n){
  next();$('#feedback').textContent='Jailbreak veiksmīgs! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'
 }
 function finish(win,reason='time'){
- clearInterval(tick);clearTimeout(delay);phase='end'
+ clearInterval(tick);clearTimeout(delay);document.body.classList.remove('case-active');phase='end'
  bell(...(win?[523,659,784,1047]:[330,247,165]))
  render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Jailbreak neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
  slots();$('.primary').onclick=start;$('.link').onclick=home
 }
-addEventListener('keydown',e=>{if(!e.repeat&&phase==='play'&&/^[123]$/.test(e.key))answer(+e.key-1)})
+addEventListener('keydown',e=>{if(e.repeat||phase!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;let key=e.key.toUpperCase();let i=/^[123]$/.test(key)?+key-1:letters.indexOf(key);if(i>=0){e.preventDefault();answer(i)}})
 home()
 </script></html>
