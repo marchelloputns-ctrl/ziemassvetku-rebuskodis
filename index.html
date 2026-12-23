@@ -198,6 +198,43 @@ body.case-active .grid{
  .case-screen #jail-area .hint{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.case-shell *{transition:none!important;animation:none!important}}
+/* Image questions retain a full-width CRT and use a tighter case layout. */
+@media(min-width:561px){
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-lid,
+ .case-shell:has(#jail-area:not([hidden])) .case-lid{padding:14px 20px 12px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-screen,
+ .case-shell:has(#jail-area:not([hidden])) .case-screen{padding-top:14px;padding-bottom:14px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-timer .track,
+ .case-shell:has(#jail-area:not([hidden])) .case-timer .track{margin-bottom:10px}
+ .case-shell:has(#question-area:not([hidden]) .crt) h2{margin:7px 0 11px;font-size:clamp(25px,3vw,34px)}
+ .case-shell:has(#question-area:not([hidden]) .crt) .crt{height:clamp(115px,18vh,182px);margin-bottom:10px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .choice{padding:7px 10px;min-height:40px}
+ .case-shell:has(#question-area:not([hidden]) .crt) #feedback{margin-top:5px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .code-area,
+ .case-shell:has(#jail-area:not([hidden])) .code-area{margin-top:12px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .slot,
+ .case-shell:has(#jail-area:not([hidden])) .slot{font-size:clamp(34px,5vw,43px)}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-controls,
+ .case-shell:has(#jail-area:not([hidden])) .case-controls{padding:12px 25px 20px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .switch-art,
+ .case-shell:has(#jail-area:not([hidden])) .switch-art{width:80px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .switch-plate,
+ .case-shell:has(#jail-area:not([hidden])) .switch-plate{min-height:42px;font-size:27px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-jail-frame,
+ .case-shell:has(#jail-area:not([hidden])) .case-jail-frame{margin-top:14px}
+ .case-shell:has(#question-area:not([hidden]) .crt) #jail,
+ .case-shell:has(#jail-area:not([hidden])) #jail{font-size:25px;padding:8px 23px}
+}
+@media(min-width:561px) and (max-height:800px){
+ .case-shell:has(#question-area:not([hidden]) .crt) .crt{height:clamp(105px,15vh,135px);min-height:0}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-screen{padding-top:10px;padding-bottom:10px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-screen .code-area{margin-top:6px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-controls{padding-top:8px;padding-bottom:12px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .switch-art{width:63px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .case-jail-frame{margin-top:10px}
+ .case-shell:has(#question-area:not([hidden]) .crt) .switch-plate{min-height:37px;font-size:24px;padding-top:8px}
+ .case-shell:has(#question-area:not([hidden]) .crt) #jail{font-size:22px;padding:7px 19px}
+}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
