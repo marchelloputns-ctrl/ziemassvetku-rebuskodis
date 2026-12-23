@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misija: Ziemassvētku Rēbuskodis</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#eac687;--mint:#68ffdb;--line:#e6c88c54;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#10463e,#062924 55%,#021611);color:#fff7e2;font:16px/1.5 system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;text-align:center}
+canvas,.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.grid{background:repeating-linear-gradient(130deg,transparent 0 6px,#0001 6px 7px);opacity:.52}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:20px 4vw}
+small,.tag,header,footer{font: bold 11px/1.5 monospace;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+header span{display:flex;align-items:center;gap:12px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:#082720dd;padding:12px 16px}
+button{cursor:pointer;transition:.18s}
+button:hover:enabled,button:focus-visible{border-color:var(--gold);filter:brightness(1.16);transform:translateY(-2px)}
+button:focus-visible{outline:2px solid var(--mint)}
+header button,footer button{padding:8px 12px;font:12px system-ui;letter-spacing:.4px;border-radius:22px}
+main{width:min(94%,650px);margin:auto;padding:16px 0;animation:enter .5s}
+h1,h2{font:normal clamp(38px,8.6vw,86px)/1 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
+h1 i{display:block;color:var(--gold);font-size:1.23em}
+h2{font-size:clamp(26px,4.2vw,40px);line-height:1.1;letter-spacing:-.025em}
+p{color:#d2e3d9;margin:15px auto 24px;max-width:440px;text-wrap:pretty}
+.primary{min-width:215px;padding:15px 34px;border:1px solid #fff0c1;background:linear-gradient(115deg,#f9dfab,#e5b970);color:#112b24;font-weight:700;box-shadow:0 6px 35px #f0c77c22;border-radius:40px}
+.link{display:block;margin:12px auto 0;background:none;border:none;color:#edd6ac;font-size:14px}
+.tag{display:flex;align-items:center;justify-content:center;gap:16px;letter-spacing:3px}
+.tag:before,.tag:after{content:'';height:1px;width:62px;background:var(--line)}
+.panel,dialog{background:linear-gradient(125deg,#092e29f5,#041c1bf7);border:1px solid var(--line);box-shadow:0 20px 80px #00191499;border-radius:20px;padding:clamp(16px,4vw,36px);color:inherit}
+dialog{width:min(92%,460px);color:#fff7e2}dialog::backdrop{background:#00120fcd}
+label{display:block;text-align:left;margin:16px 0;font-size:14px}
+input,select{display:block;width:100%;margin-top:5px}
+code,.digital,.slot{font-family:'Courier New',monospace;color:var(--mint);text-shadow:0 0 15px #25fbbd66}
+.digital{font-size:22px;font-weight:bold}
+.track{height:5px;background:#ffffff1a;border-radius:10px;margin:9px 0 22px;overflow:hidden}
+#bar{height:100%;background:var(--mint)}
+.slots{display:flex;gap:12px;justify-content:center;margin:14px auto 24px}
+.slot{font-size:clamp(38px,7vw,60px);font-weight:bold;width:1.38em;line-height:1.35;background:repeating-linear-gradient(#031615 0 3px,#0b2825 3px 4px);border:1px solid #51ffe17a;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);position:relative}
+.slot:after{content:'';position:absolute;inset:50% 0 auto;height:2px;background:#00141099}
+.done{color:var(--gold);border-color:var(--gold);text-shadow:0 0 16px #f7c77077}
+.choice{display:flex;align-items:center;width:100%;gap:15px;margin-top:9px;text-align:left;background:#ffffff07;border-color:#cfeada38;font-size:17px}
+.choice b{font:15px monospace;border:1px solid var(--line);padding:4px 8px;color:var(--gold);border-radius:5px}
+.good{background:#124d3e;border-color:var(--mint)}
+.bad{background:#5b2426;border-color:salmon}
+#feedback{min-height:25px;margin-top:12px;font-size:14px}
+.flag{width:120px;display:block;margin:0 auto 15px;box-shadow:0 0 0 1px #fff4}
+pre{white-space:pre-wrap;text-align:left;max-width:340px;margin:26px auto;color:var(--mint);line-height:2;min-height:120px}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:600px),(max-height:740px){header,footer{padding:10px 4vw;letter-spacing:1px;font-size:10px}main{padding:6px 0}.slots{margin:8px auto 12px}.choice{padding:9px 12px;margin-top:6px}h2{margin:14px 0}.track{margin-bottom:14px}.flag{width:90px}p{font-size:15px}.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.online .grid{opacity:1;background:repeating-linear-gradient(130deg,transparent 0 7px,#00151244 7px 9px),linear-gradient(#021b1ba1,#00100dd9),repeating-linear-gradient(90deg,#35fada45 0 1px,transparent 1px 42px),repeating-linear-gradient(#35fada45 0 1px,transparent 1px 42px)}
+.online .panel{border-color:#5bfbd669;box-shadow:0 0 45px #12ffcc12,inset 0 0 40px #22f7bd07}
+.online .slot:not(.done){animation:roll .24s linear infinite}
+@keyframes roll{50%{text-shadow:1px 3px 4px #59ffd799,-1px -3px 4px #59ffd799}}
+
+header,footer{justify-content:flex-end}
+.online footer{display:none}
+[hidden]{display:none!important}
+h1 i{font-size:clamp(39px,8vw,95px)}
+h1{font-size:clamp(36px,8vw,86px)}
+body.online main{width:min(94%,760px)}
+.online h2{margin:12px 0}
+.online .panel{padding:clamp(14px,3vw,26px)}
+.crt{position:relative;width:100%;margin:12px 0 16px;min-height:110px;height:clamp(110px,22vh,210px);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #6affd480;border-radius:10px;background:radial-gradient(ellipse,#234b43,#071b18 84%);box-shadow:inset 0 0 30px #000b}
+.crt .flag{position:relative;width:auto;height:100%;max-width:100%;margin:0;object-fit:contain;filter:saturate(.88) contrast(1.09);box-shadow:0 0 14px #0008}
+.crt:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0005 0 2px,transparent 2px 4px),radial-gradient(ellipse,transparent 40%,#0007);box-shadow:inset 0 0 20px #0006}
+.crt:before{content:'';position:absolute;z-index:1;pointer-events:none;inset:0;background:linear-gradient(transparent 45%,#adffcf19 50%,transparent 55%);animation:sweep 3.8s linear infinite}
+@keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.code-area{border-top:1px solid #68ffdb33;margin-top:12px;padding-top:10px}
+.code-area .slots{margin:8px auto 10px}
+.slot-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.slot-wrap .meter{display:flex;gap:4px;width:100%}
+.meter span{height:3px;flex:1;background:#ffffff20;border-radius:2px}
+.meter .lit{background:var(--mint);box-shadow:0 0 6px #68ffdb99}
+.slot-wrap.solved .lit{background:var(--gold)}
+#progress{color:#d2e3d9;font-size:12px}
+#feedback{margin-top:7px;min-height:21px}
+#jail{font: bold 13px monospace;letter-spacing:1.3px;color:#ffad90;border:1px solid #ffad9077;background:#401e1e55;min-width:170px;border-radius:5px;padding:10px 22px}
+#jail:disabled{opacity:.42;cursor:default}
+.hint{border:1px solid #eac68788;background:#eac68712;border-radius:8px;padding:14px;text-align:left;margin:12px 0;color:#ffe4ac}
+.hint small{display:block;color:#ffdb97;margin-bottom:5px}
+.wires{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+.wire{display:grid;grid-template-columns:34px 1fr 60px;align-items:center;gap:12px;width:100%;background:#030e0e;border:1px solid #85b1aa55;border-radius:8px;color:#fff;padding:12px;min-height:52px}
+.wire span:first-child{font:bold 20px monospace}
+.wire-track{position:relative;height:9px;border-radius:6px;background:linear-gradient(0deg,#0006,transparent 45%,#fff5 50%,transparent 80%),var(--wire);box-shadow:0 0 12px var(--wire)}
+.wire-track:before,.wire-track:after{content:'';position:absolute;top:-4px;width:8px;height:17px;border-radius:2px;background:#a5bbba}
+.wire-track:before{left:0}.wire-track:after{right:0}
+.wire span:last-child{font:bold 12px monospace;color:#ffe4ac}
+.danger{font:12px monospace;text-transform:uppercase;letter-spacing:1px;color:#ffae9f}
+.online .choice{padding:10px 14px}
+@media(max-height:740px){.crt{height:clamp(100px,18vh,150px)}.online .slots{margin:6px auto}.online .slot{font-size:38px}.online h2{font-size:clamp(24px,4vw,32px)}.online .panel{padding:14px}.code-area{margin-top:6px;padding-top:6px}}
+@media(max-width:440px){header,footer{padding:8px 4vw}main{padding:6px 0}.crt{height:120px}.online .choice{padding:8px 10px;font-size:15px}.online h2{font-size:25px}.online .track{margin-bottom:10px}.code-area{margin-top:8px}.wire{padding:10px}}
+</style>
+<canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
+<header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
+<main id="app"></main>
+<footer><button id="settings">⚙ &nbsp; Iestatījumi</button></footer>
+<dialog id="modal"></dialog>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+// Winter landscape and engraved brass ornaments
+let W,H,flakes
+function landscape(){
+ W=innerWidth;H=innerHeight
+ let c=$('#scene').getContext('2d'),seed=789,rand=()=> (seed=seed*16807%2147483647)/2147483647
+ for(let el of document.querySelectorAll('canvas')){
+ let d=Math.min(devicePixelRatio,2);el.width=W*d;el.height=H*d;el.getContext('2d').scale(d,d)}
+ flakes=Array.from({length:Math.floor(W*H/7000)},()=>[rand()*W,rand()*H,rand()*1.7+.3])
+ function line(x,y,a,b){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
+ function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke()}
+ for(let i=0;i<90;i++){
+ let x=rand()*W,y=rand()*H,r=rand()**5*8+1;c.strokeStyle='#ffdc96a1';line(x-r,y,x+r,y);line(x,y-r*1.6,x,y+r*1.6)}
+ function ornament(x,y,r){
+ c.save();c.translate(x,y);c.strokeStyle='#e7c48caa';line(0,-y,0,-r-8);c.strokeRect(-6,-r-8,12,8)
+ circle(0,0,r);circle(0,0,r*.91);c.lineWidth=.75
+ for(let j=0;j<12;j++){c.rotate(Math.PI/6);let u=r*.84;line(0,0,0,u);line(0,u*.68,u*.16,u*.51);line(0,u*.68,-u*.16,u*.51);circle(0,u*.89,1.3)}
+ c.restore()}
+ if(W>760){ornament(.081*W,H*.31,Math.min(W*.034,50));ornament(W*.163,H*.17,23);ornament(.92*W,H*.23,32);ornament(.85*W,H*.36,Math.min(49,W*.036))}
+ for(let k=0;k<3;k++){
+ c.fillStyle=['#0d4038','#072d28','#021b18'][k]
+ for(let x=-15;x<W+50;x+=10+rand()*34){
+ let edge=Math.pow(Math.abs(x/W-.5)*2,3),h=H*(.04+rand()*.1+edge*(.1+rand()*.28))*(1-k*.13)
+ let y=H-(2-k)*H*.045-h
+ c.beginPath();c.moveTo(x,y)
+ for(let s of [1,-1]){
+ c.moveTo(x,y)
+ for(let j=1;j<=28;j++){let v=j/28,w=h*v*(.1+rand()*.1);c.lineTo(x+s*w,y+h*v);c.lineTo(x+s*w*.56,y+h*v*.98)}
+ c.lineTo(x,H);c.closePath()}
+ c.fill()
+ if(k===2&&edge>.18)for(let j=0;j<12;j++){
+ let t=rand(),a=x+(rand()-.5)*h*t*.24,b=y+h*t;c.strokeStyle='#ffce79';c.shadowColor='#ffbf4a';c.shadowBlur=7;circle(a,b,rand()*1.4);c.shadowBlur=0}
+ }}
+}
+landscape();addEventListener('resize',landscape)
+function snow(t=0){let c=$('#snow').getContext('2d');c.clearRect(0,0,W,H);c.fillStyle='#fffae485'
+ for(let [x,y,r] of flakes){c.beginPath();c.arc(x+12*Math.sin(t/3500+y),(y+t*r*.014)%H,r,0,7);c.fill()}
+ if(!reduce)requestAnimationFrame(snow)}
+snow()
+</script>
+<script>
+// Each row stores the correct answer first. Choices are shuffled at play time.
+const bank=[
+['Ziemassvētki',`Kurā valstī atrodas mans ciemats pie Rovaniemi?|Somijā|Zviedrijā|Norvēģijā
+Kurā salu valstī bērnus apciemo 13 Ziemassvētku jokdari?|Islandē|Īrijā|Japānā
+Kurā valstī raganiņa Befana bērniem zeķēs atstāj saldumus?|Itālijā|Spānijā|Grieķijā
+Kā sauc zēnu, kuru filmā “Viens pats mājās” ģimene aizmirst mājās?|Kevins|Harijs|Pīters
+Uz kuru pilsētu ģimene lido pirmajā filmā “Viens pats mājās”?|Parīzi|Londonu|Ņujorku
+Kā sauc ziemeļbriedi ar mirdzošo sarkano degunu?|Rūdolfs|Olafs|Bruno
+Cik svētdienu ir Adventē pēc Rietumu kristiešu tradīcijas?|Četras|Trīs|Piecas
+Ko latviešu ziemas saulgriežos tradicionāli velk no mājas uz māju?|Bluķi|Ratu riteni|Salmu maisu
+Kurš komponists radīja baleta “Riekstkodis” mūziku?|Pēteris Čaikovskis|Volfgangs Amadejs Mocarts|Johans Štrauss II
+Kura dzēriena Ziemassvētku reklāmās redzamas izgaismotas sarkanas kravas mašīnas?|Coca-Cola|Pepsi|Fanta
+Kā sauc Grinča suni?|Makss|Reksis|Bens
+Kurā gadalaikā Sidnejā svin Ziemassvētkus?|Vasarā|Ziemā|Pavasarī`],
+['Ģeogrāfija',`Kura ir Kanādas galvaspilsēta?|Otava|Toronto|Monreāla
+Kuras valsts galvaspilsēta ir Kanbera?|Austrālijas|Jaunzēlandes|Dienvidāfrikas
+Kura upe plūst cauri Budapeštai?|Donava|Reina|Elba
+Kurā valstī atrodas Kilimandžāro?|Tanzānijā|Kenijā|Etiopijā
+Kura no šīm valstīm robežojas ar Latviju?|Baltkrievija|Polija|Somija
+Kurš ir Latvijas dziļākais ezers?|Drīdzis|Lubāns|Rāznas ezers
+Kura ir pasaules lielākā sala, ja neskaita kontinentus?|Grenlande|Madagaskara|Jaungvineja
+Kurā valstī atrodas Maču Pikču?|Peru|Meksikā|Čīlē
+Kura jūra atdala Eiropu no Āfrikas?|Vidusjūra|Melnā jūra|Sarkanā jūra
+Kura no šīm pilsētām atrodas vistālāk uz ziemeļiem?|Helsinki|Tallina|Stokholma
+Kuras valsts galvaspilsēta ir Ankara?|Turcijas|Ēģiptes|Kipras
+Kurai valstij ir kopīga sauszemes robeža ar Portugāli?|Spānijai|Francijai|Itālijai
+Kura no šīm upēm tek caur Jelgavu?|Lielupe|Venta|Gauja
+Kura ir Brazīlijas valsts valoda?|Portugāļu|Spāņu|Franču
+Kurā okeānā atrodas Havaju salas?|Klusajā|Atlantijas|Indijas
+Kurā valstī atrodas Bergena un Trumse?|Norvēģijā|Dānijā|Somijā`],
+['Zinātne un daba',`Kura planēta atrodas vistuvāk Saulei?|Merkurs|Venera|Marss
+Cik staru parasti ir sniegpārsliņai ar zvaigznes formu?|Seši|Astoņi|Pieci
+Kas visbiežāk piešķir ziemeļblāzmai zaļo krāsu?|Skābekļa atomi|Ūdens tvaiks|Hēlija atomi
+Cik sekundēs gaisma no Mēness sasniedz Zemi?|Apmēram 1,3|Apmēram 13|Apmēram 130
+Kāds ir zelta ķīmiskais simbols?|Au|Ag|Zn
+Kuros mākoņos parasti veidojas krusa?|Gubu lietusmākoņos|Spalvu mākoņos|Slāņu mākoņos
+Cik bitu ir vienā baitā?|8|16|4
+Kura ir Saules sistēmas lielākā planēta?|Jupiters|Saturns|Neptūns
+Kāds ir ūdens sasalšanas punkts pēc Fārenheita skalas normālā spiedienā?|32 °F|0 °F|100 °F
+Kur dabā sastopami polārlāči?|Arktikā|Antarktīdā|Abos polos
+Kura no šīm vielām istabas temperatūrā ir šķidrs metāls?|Dzīvsudrabs|Sudrabs|Alva
+Kāds skaitlis decimālajā sistēmā atbilst binārajam skaitlim 101?|5|6|7`]
+].map(([cat,rows])=>rows.split('\n').map(row=>{let [q,...a]=row.split('|');return {cat,q,a}}))
+const flags=[
+['Francijas','Nīderlandes','Krievijas','v002654 ffffff ed2939'],
+['Itālijas','Īrijas','Bulgārijas','v009246 ffffff ce2b37'],
+['Īrijas','Itālijas','Kotdivuāras','v169b62 ffffff ff883e',2],
+['Beļģijas','Vācijas','Rumānijas','v000000 fdda24 ef3340',1.154],
+['Rumānijas','Moldovas','Andoras','v002b7f fcd116 ce1126'],
+['Vācijas','Beļģijas','Austrijas','h000000 dd0000 ffce00',1.667],
+['Lietuvas','Igaunijas','Bolīvijas','hfdb913 006a44 c1272d',1.667],
+['Igaunijas','Somijas','Botsvānas','h0072ce 000000 ffffff',1.571],
+['Ukrainas','Zviedrijas','Kazahstānas','h0057b7 ffd700'],
+['Austrijas','Latvijas','Polijas','hed2939 ffffff ed2939'],
+['Ungārijas','Bulgārijas','Itālijas','hce2939 ffffff 477050',2],
+['Bulgārijas','Ungārijas','Lietuvas','hffffff 00966e d62612',1.667],
+['Japānas','Bangladešas','Dienvidkorejas','j'],
+['Polijas','Indonēzijas','Monako','hffffff dc143c',1.6],
+['Nīderlandes','Luksemburgas','Francijas','hae1c28 ffffff 21468b'],
+['Somijas','Zviedrijas','Norvēģijas','f',18/11]
+]
+bank.push(flags.map(([a,b,c,pattern,ratio=1.5])=>{
+ let colors=pattern.slice(1).split(' '),v=pattern[0]==='v'
+ let art=pattern==='j'?'<circle cx="75" cy="50" r="30" fill="#bc002d"/>':pattern==='f'?'<path fill="#002f6c" d="M45.45 0h27.28v100H45.45zM0 36.36h164v27.28H0z"/>':colors.map((color,i)=>'<rect '+(v?'x':'y')+'="'+i*100/colors.length+'%" width="100%" height="100%" fill="#'+color+'"/>').join('')
+ return {cat:'Karogi',q:'Kuras valsts karogs tas ir?',a:[a,b,c],img:'<svg class="flag" style="background:white" viewBox="0 0 '+ratio*100+' 100">'+art+'</svg>'}
+}))
+</script>
+<script>
+const REQUIRED=3
+let phase='home',volume=true,ctx,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
+const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bell(...notes){
+ if(!volume||!window.AudioContext)return
+ ctx??=new AudioContext()
+ notes.forEach((f,i)=>{let osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.12
+ osc.frequency.value=f;gain.gain.setValueAtTime(.08,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.7)
+ osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.75)})
+}
+$('#audio').onclick=()=>{volume=!volume;$('#audio').textContent=volume?'♫  Skaņa ieslēgta':'♫  Skaņa izslēgta';bell(660)}
+function render(html){app.innerHTML=html}
+function home(){
+ document.body.classList.remove('online');phase='home';clearInterval(tick);clearTimeout(delay)
+ $('#settings').hidden=false
+ let flake='<svg width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.5">'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 0V-45M-8 -34L0 -26 8 -34M-12 -26L0 -15 12 -26M0 -16L14 -8"/><circle cy="-46" r="2"/><path d="M0 -6L5 -12 0 -18 -5 -12Z"/></g>').join('')+'</svg>'
+ render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
+ $('#start').onclick=start
+ $('#rules').onclick=()=>{
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi ar klikšķi vai taustiņu 1, 2 vai 3.</p><p>Katram ciparam vajag trīs pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari izmantot Jailbreak: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
+}
+$('#settings').onclick=()=>{
+ if(phase!=='home')return
+ modal.innerHTML='<form><h2>Spēles iestatījumi</h2><label>Laiks<select>'+[20,30,45,60,90].map(t=>'<option value="'+t+'" '+(t===limit?'selected':'')+'>'+t+' sekundes</option>').join('')+'</select></label><label>Vadītāja kods<input type="password" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off" placeholder="Nejaušs kods" value="'+custom+'"></label><p>Ievadi trīs ciparus vai atstāj tukšu. Iestatījumi saglabājas līdz lapas pārlādei.</p><button class="primary">Saglabāt</button><button type="button" class="link">Atcelt</button></form>'
+ modal.querySelector('form').onsubmit=e=>{e.preventDefault();limit=+modal.querySelector('select').value;custom=modal.querySelector('input').value;modal.close()}
+ modal.querySelector('.link').onclick=()=>modal.close();modal.showModal()
+}
+function start(){
+ document.body.classList.add('online');phase='intro';$('#settings').hidden=true
+ code=custom||String(Math.floor(Math.random()*1000)).padStart(3,'0')
+ let groups=bank.map(shuffle)
+ deck=shuffle([groups[0].pop(),groups[3].pop(),groups[Math.random()<.65?1:2].pop()])
+ while(groups.some(g=>g.length))deck.push(...shuffle(groups.filter(g=>g.length).map(g=>g.pop())))
+ index=hits=progress=0;jailUsed=false;puzzle=null;bell(440,660)
+ render('<div class="panel"><div class="tag">Ziemeļpola serveris</div><pre></pre><button class="link">Izlaist →</button></div>')
+ let lines=['> Meklēju rūķu tīklu…','> Savienojums izveidots.','> Anonīmais biedrs ir pieslēdzies.'],i=0
+ function log(){if(i===3)return begin();$('pre').textContent+=lines[i++]+'\n';delay=setTimeout(log,reduce?100:630)}
+ log();app.querySelector('button').onclick=begin
+}
+function begin(){
+ clearTimeout(delay);phase='play';end=performance.now()+limit*1000
+ render('<div class="panel"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div><div id="question-area"><div id="task"></div><div id="answers"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div><button id="jail">⚡ Jailbreak</button></div></div>')
+ $('#jail').onclick=openJail
+ next();update();tick=setInterval(update,50)
+}
+function slots(){
+ $('.slots').innerHTML=Array.from(code,(d,i)=>{
+ let solved=i<hits,current=i===hits,value=solved?d:reduce||phase==='end'?'?':'0123456789$#%&?!'[Math.floor(Math.random()*16)]
+ return '<div class="slot-wrap '+(solved?'solved':'')+'"><span class="slot '+(solved?'done':'')+'">'+value+'</span><div class="meter" aria-hidden="true">'+Array.from({length:REQUIRED},(_,j)=>'<span class="'+(solved||(current&&j<progress)?'lit':'')+'"></span>').join('')+'</div></div>'
+ }).join('')
+}
+function showProgress(){
+ $('#progress').textContent=hits===3?'Kods atšifrēts!':'Cipars '+(hits+1)+' no 3 · '+progress+' / '+REQUIRED+' pareizas atbildes'
+ $('#jail').disabled=jailUsed||locked||phase!=='play'
+ $('#jail').textContent=jailUsed?'Jailbreak izmantots':'⚡ Jailbreak'
+ slots()
+}
+let spin=0
+function update(){
+ let now=performance.now(),left=Math.max(0,end-now)
+ if(!left)return finish(false)
+ $('#clock').textContent=(Math.ceil(left/100)/10).toFixed(1).replace('.',',')+' s'
+ $('#bar').style.width=Math.min(100,left/limit/10)+'%'
+ $('#bar').style.background=$('#clock').style.color=left<10000?'#ffa28f':'var(--mint)'
+ if(now>spin){slots();spin=now+120}
+}
+function drawQuestion(){
+ $('#task').innerHTML='<div class="tag">'+question.cat+'</div><h2>'+question.q+'</h2>'+(question.img?'<div class="crt">'+question.img+'</div>':'')
+ $('#answers').innerHTML=order.map((n,i)=>'<button class="choice"><b>'+(i+1)+'</b>'+question.a[n]+'</button>').join('')
+ $('#feedback').textContent=''
+ document.querySelectorAll('.choice').forEach((el,i)=>el.onclick=()=>answer(i));showProgress()
+}
+function next(){
+ if(index>=deck.length){index=0;deck=shuffle(deck)}
+ locked=false;question=deck[index++];order=shuffle([0,1,2]);drawQuestion()
+}
+function answer(i){
+ if(phase!=='play'||locked)return
+ if(performance.now()>=end)return finish(false)
+ locked=true
+ let ok=order[i]===0
+ document.querySelectorAll('.choice').forEach((el,j)=>{el.disabled=true;if(order[j]===0)el.classList.add('good');else if(i===j)el.classList.add('bad')})
+ if(ok){progress++;if(progress===REQUIRED){hits++;progress=0}bell(659,988)}else bell(196,147)
+ $('#feedback').textContent=ok?'Pareizi! +5 s':'Nepareizi! −10 s · Pareizi — '+question.a[0]
+ $('#feedback').style.color=ok?'var(--mint)':'#ffb3a5'
+ showProgress()
+ end+=ok?5000:-10000
+ if(hits===3)return finish(true)
+ clearInterval(tick)
+ let left=end-performance.now()
+ if(left<=0)return finish(false)
+ $('#clock').textContent=Math.max(0,left/1000).toFixed(1).replace('.',',')+' s'
+ $('#bar').style.width=Math.min(100,left/limit/10)+'%'
+ // Let players read the feedback without losing time.
+ delay=setTimeout(()=>{end=performance.now()+left;next();update();tick=setInterval(update,50)},ok?700:1200)
+}
+const puzzles=[
+ {hint:'Drošā vada numurs ir nākamais skaitlis virknē: 2, 4, 8, 16, …',correct:32,other:[20,24,36]},
+ {hint:'Drošā vada numurs ir skaitlis, kas atbilst binārajam kodam 1010.',correct:10,other:[8,12,5]},
+ {hint:'Drošā vada numurs ir pirmskaitlis.',correct:17,other:[15,21,27]},
+ {hint:'Drošā vada numurs ir nākamais skaitlis virknē: 1, 4, 9, 16, …',correct:25,other:[20,24,32]},
+ {hint:'Drošā vada numurs ir vienīgais, kurš dalās gan ar 3, gan ar 5.',correct:30,other:[18,25,32]},
+ {hint:'Drošā vada numurs ir 7 reiz 6, mīnus 5.',correct:37,other:[31,39,47]},
+ {hint:'Drošā vada numurs ir divu vienādu veselu pozitīvu skaitļu reizinājums.',correct:49,other:[42,50,54]}
+]
+function openJail(){
+ if(phase!=='play'||locked||jailUsed)return
+ if(performance.now()>=end)return finish(false)
+ phase='jail'
+ if(!puzzle){
+ let p=shuffle(puzzles)[0]
+ puzzle={...p,wires:shuffle([p.correct,...p.other]).map((n,i)=>({n,color:['#e86861','#66c9ff','#f4c960','#70d099'][i]}))}
+ }
+ $('#question-area').hidden=true;$('#jail-area').hidden=false
+ $('#jail-area').innerHTML='<div class="tag">Jailbreak</div><h2>Pārgriez drošo vadu</h2><div class="danger">Nepareizs vads = tūlītējs zaudējums</div><div class="hint"><small>Pārtvertā ziņa</small>'+puzzle.hint+'</div><div class="wires">'+puzzle.wires.map(w=>'<button class="wire" data-wire="'+w.n+'" style="--wire:'+w.color+'" aria-label="Pārgriezt vadu '+w.n+'"><span>'+w.n+'</span><span class="wire-track"></span><span>✂ Griezt</span></button>').join('')+'</div><button class="link" id="back-question">Atgriezties pie jautājuma</button>'
+ document.querySelectorAll('.wire').forEach(el=>el.onclick=()=>cutWire(+el.dataset.wire))
+ $('#back-question').onclick=closeJail
+ showProgress()
+}
+function closeJail(){
+ if(phase!=='jail')return
+ if(performance.now()>=end)return finish(false)
+ phase='play';$('#jail-area').hidden=true;$('#question-area').hidden=false;showProgress()
+}
+function cutWire(n){
+ if(phase!=='jail'||jailUsed||!puzzle)return
+ if(performance.now()>=end)return finish(false)
+ jailUsed=true
+ if(n!==puzzle.correct)return finish(false,'wire')
+ hits++;progress=0;bell(440,660,880)
+ if(hits===3)return finish(true)
+ phase='play';$('#jail-area').hidden=true;$('#question-area').hidden=false
+ next();$('#feedback').textContent='Jailbreak veiksmīgs! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'
+}
+function finish(win,reason='time'){
+ clearInterval(tick);clearTimeout(delay);phase='end'
+ bell(...(win?[523,659,784,1047]:[330,247,165]))
+ render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Jailbreak neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
+ slots();$('.primary').onclick=start;$('.link').onclick=home
+}
+addEventListener('keydown',e=>{if(!e.repeat&&phase==='play'&&/^[123]$/.test(e.key))answer(+e.key-1)})
+home()
+</script></html>
