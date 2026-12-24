@@ -303,6 +303,27 @@ body.case-active .grid{
  .wire-channel svg{height:clamp(104px,19vh,138px)}
  .wire-number{font-size:23px}
 }
+
+/* Brass pilot lights glow when the hand approaches a switch. */
+.case-switch .switch-light{position:relative;color:#ffdd85;background:radial-gradient(circle,#ffbc4528 0%,transparent 72%);filter:drop-shadow(0 0 3px #ffb848) drop-shadow(0 0 7px #ffb84866);transition:color .16s,background .16s,filter .16s,box-shadow .16s}
+.case-switch:hover:enabled .switch-light,.case-switch:focus-visible:enabled .switch-light{color:#fff5be;background:radial-gradient(circle,#fff6b8bf 0%,#ffbe5180 38%,#ffb02b30 71%,transparent 85%);box-shadow:0 0 8px 3px #ffce6d90,0 0 20px 7px #ffaa3750;filter:drop-shadow(0 0 5px #ffe2a0) drop-shadow(0 0 10px #ffad37)}
+.case-switch.good .switch-light{color:#ccffce;background:radial-gradient(circle,#7aff9255,transparent 76%);filter:drop-shadow(0 0 5px #55ff8f)}
+.case-switch.bad .switch-light{color:#ffb5a0;background:radial-gradient(circle,#ff613b55,transparent 76%);filter:drop-shadow(0 0 5px #fa4f47)}
+/* Discreet jailbreak control under the leftmost answer switch. */
+.case-shell #normal-controls .case-jail-frame{display:flex;align-items:center;width:fit-content;margin:12px auto 0 0;padding:0;border:none;background:none;box-shadow:none}
+.case-shell #normal-controls .case-jail-frame:before,.case-shell #normal-controls .case-jail-frame:after{display:none}
+.case-shell #normal-controls .case-jail-frame #jail{width:43px;height:43px;min-width:43px;margin:0;padding:0;gap:0;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 12px #f1ca671d,0 0 7px #f1ca6726;color:#f1ce7b;font-size:22px}
+.case-shell #normal-controls .case-jail-frame #jail svg{width:24px;height:24px}
+.case-shell #normal-controls #jail:hover:enabled,.case-shell #normal-controls #jail:focus-visible{border-color:#fff1b7;box-shadow:0 0 12px #f5ca6d88,inset 0 0 10px #d8b87235}
+.case-shell #normal-controls #jail:disabled{opacity:.42}
+#modal:has(.jail-confirm){border-color:#d8b872;box-shadow:0 0 28px #d8b87222,0 20px 80px #00191499;text-align:center}
+.jail-confirm .confirm-icon{color:#f1ce7b;width:39px;height:39px;margin:0 auto 15px}
+.jail-confirm .confirm-icon svg{width:100%;height:100%}
+.jail-confirm h2{margin:0 auto 23px;font:normal clamp(25px,5vw,34px)/1.2 Georgia,serif;color:#fff4d8}
+.confirm-actions{display:flex;justify-content:center;gap:12px}
+.confirm-actions button{margin:0;min-width:110px;font:700 16px/1.1 Georgia,serif;padding:12px 20px;border-radius:8px}
+.confirm-actions #jail-no{border:1px solid #d8b872;background:#092e29;color:#f5dc9e}
+@media(max-width:560px){.case-shell #normal-controls .case-jail-frame{margin-top:9px}.case-shell #normal-controls .case-jail-frame #jail{width:39px;height:39px;min-width:39px}.case-shell #normal-controls .case-jail-frame #jail svg{width:21px;height:21px}}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
@@ -418,8 +439,10 @@ bank.push(flags.map(([a,b,c,pattern,ratio=1.5])=>{
  return {cat:'Karogi',q:'Kuras valsts karogs tas ir?',a:[a,b,c],img:'<svg class="flag" style="background:white" viewBox="0 0 '+ratio*100+' 100">'+art+'</svg>'}
 }))
 // Photographs from the supplied Christmas quiz, displayed inside the CRT.
+const postcards=new Set([1,3,4,8,10,12,15,16,18,19,21,32])
+const imagePath=n=>'quiz-assets/'+(postcards.has(n)?'postcard-':'photo-')+String(n).padStart(2,'0')+'.webp'
 const photo=(n)=>{
- const src='quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp'
+ const src=imagePath(n)
  return '<div class="photo-backdrop" aria-hidden="true" style="background-image:url('+src+')"></div><img class="quiz-photo" src="'+src+'" alt="Jautājuma ilustrācija" decoding="async">'
 }
 const existingPhotoQuestions=[["Kurā valstī atrodas mans ciemats pie Rovaniemi?", 1], ["Kura dzēriena Ziemassvētku reklāmās redzamas izgaismotas sarkanas kravas mašīnas?", 2], ["Kurā salu valstī bērnus apciemo 13 Ziemassvētku jokdari?", 3], ["Kurā valstī raganiņa Befana bērniem zeķēs atstāj saldumus?", 4], ["Kā sauc ziemeļbriedi ar mirdzošo sarkano degunu?", 5]]
@@ -447,7 +470,7 @@ illustrationNumbers.forEach((numbers,group)=>numbers.forEach((n,i)=>{
  if(n!==null)bank[group][i].img=photo(n)
 }))
 // Preload on the home screen so the timer never waits on the image.
-if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();image.src='quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp'}
+if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();image.src=imagePath(n)}
 </script>
 <script>
 const REQUIRED=10
@@ -469,7 +492,7 @@ function home(){
  render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu: seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu ar atslēgas ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
@@ -502,8 +525,8 @@ function begin(){
  render('<div class="case-shell">'+
  '<section class="case-lid">'+screws+'<div class="case-screen"><div class="case-timer"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div></div><div id="question-area"><div id="task"></div><div id="answers" role="list" aria-label="Atbilžu varianti"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div><button class="link" id="back-question" hidden>Atgriezties pie jautājuma</button></div></div></section>'+
  '<div class="case-bridge" aria-hidden="true"><span class="case-hinge"></span><span class="case-hinge"></span></div>'+
- '<section class="case-controls">'+screws+'<div id="normal-controls"><div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light">'+lampArt+'</span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button id="jail">'+unlockArt+' Apiet sistēmu</button></div></div><div id="wire-controls" hidden></div><span class="case-handle" aria-hidden="true"></span></section></div>')
- $('#jail').onclick=openJail
+ '<section class="case-controls">'+screws+'<div id="normal-controls"><div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light">'+lampArt+'</span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button type="button" id="jail" aria-label="Uzlauzt kodu" title="Uzlauzt kodu">'+unlockArt+'</button></div></div><div id="wire-controls" hidden></div><span class="case-handle" aria-hidden="true"></span></section></div>')
+ $('#jail').onclick=requestJail
  $('#back-question').onclick=closeJail
  next();update();tick=setInterval(update,50)
 }
@@ -524,7 +547,9 @@ function slots(){
 function showProgress(){
  $('#progress').textContent=hits===3?'Kods atšifrēts!':'Cipars '+(hits+1)+' no 3 · '+progress+' / '+REQUIRED+' pareizas atbildes'
  $('#jail').disabled=jailUsed||locked||phase!=='play'
- $('#jail').innerHTML=unlockArt+(jailUsed?' Apiešana izmantota':' Apiet sistēmu')
+ $('#jail').innerHTML=unlockArt
+ const jailLabel=jailUsed?'Uzlaušana izmantota':'Uzlauzt kodu'
+ $('#jail').title=jailLabel;$('#jail').setAttribute('aria-label',jailLabel)
  updateSwitches();slots()
 }
 let spin=0
@@ -547,7 +572,7 @@ function next(){
  locked=false;question=deck[index++];order=shuffle([0,1,2]);drawQuestion()
 }
 function answer(i){
- if(phase!=='play'||locked)return
+ if(phase!=='play'||locked||modal.open)return
  if(performance.now()>=end)return finish(false)
  locked=true
  let ok=order[i]===0
@@ -591,6 +616,19 @@ function setJailView(active){
  $('#back-question').hidden=!active
  $('#back-question').disabled=false
 }
+function requestJail(){
+ if(phase!=='play'||locked||jailUsed||modal.open)return
+ if(performance.now()>=end)return finish(false)
+ modal.innerHTML='<div class="jail-confirm"><div class="confirm-icon" aria-hidden="true">'+unlockArt+'</div><h2>Vai vēlies uzlauzt kodu?</h2><div class="confirm-actions"><button type="button" class="primary" id="jail-yes">Jā (J)</button><button type="button" id="jail-no" autofocus>Nē (N)</button></div></div>'
+ modal.querySelector('#jail-yes').onclick=()=>confirmJail(true)
+ modal.querySelector('#jail-no').onclick=()=>confirmJail(false)
+ modal.showModal()
+}
+function confirmJail(agreed){
+ if(!modal.open||phase!=='play')return
+ modal.close()
+ if(agreed)openJail()
+}
 function openJail(){
  if(phase!=='play'||locked||jailUsed)return
  if(performance.now()>=end)return finish(false)
@@ -628,11 +666,12 @@ function cutWire(n,el){
  },reduce?80:450)
 }
 function finish(win,reason='time'){
+ if(modal.open)modal.close()
  clearInterval(tick);clearTimeout(delay);document.body.classList.remove('case-active');phase='end'
  bell(...(win?[523,659,784,1047]:[330,247,165]))
  render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Sistēmas apiešana neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
  slots();$('.primary').onclick=start;$('.link').onclick=home
 }
-addEventListener('keydown',e=>{if(e.repeat||phase!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;let key=e.key.toUpperCase();let i=/^[123]$/.test(key)?+key-1:letters.indexOf(key);if(i>=0){e.preventDefault();document.querySelectorAll('.case-switch')[i]?.click()}})
+addEventListener('keydown',e=>{if(e.repeat||phase!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;let key=e.key.toUpperCase();if(modal.open){if(key==='J'||key==='N'){e.preventDefault();confirmJail(key==='J')}return}let i=/^[123]$/.test(key)?+key-1:letters.indexOf(key);if(i>=0){e.preventDefault();document.querySelectorAll('.case-switch')[i]?.click()}})
 home()
 </script></html>
