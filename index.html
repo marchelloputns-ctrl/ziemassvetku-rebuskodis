@@ -595,16 +595,6 @@ bank[2].push(...illustrated('Zinātne un daba',[
  [19,'Kas izraisa pērkona skaņu?','Strauja sakarsušā gaisa izplešanās','Mākoņu savstarpēja sadursme','Lietus pilienu triecieni'],
  [20,'Kuras ķermeņa daļas hameleons var kustināt neatkarīgi vienu no otras?','Acis','Ausis','Nāsis']
 ]))
-bank.push(illustrated('Kino un popkultūra',[
- [13,'Uz kuras planētas uzauga Lūks Skaivokers filmās “Zvaigžņu kari”?','Tatuīnas','Nabū','Hotas'],
- [14,'Kura “Zvaigžņu karu” filma pirmā nonāca kinoteātros 1977. gadā?','IV epizode','I epizode','V epizode'],
- [15,'Kā sauc burvju skolu, kurā mācās Harijs Poters?','Cūkkārpa','Durmštranga','Bobatona'],
- [16,'Kurā okeānā notiek filmas “Titāniks” slavenais ceļojums?','Atlantijas okeānā','Klusajā okeānā','Indijas okeānā'],
- [17,'Kurš hobits uzņemas nogādāt Vienīgo gredzenu Mordorā?','Frodo','Bilbo','Merijs'],
- [21,'Kā sauc videospēli, kurā krītoši ģeometriski klucīši jāsavieto pilnās rindās?','Tetris','Pac-Man','Space Invaders'],
- [22,'Kurā Londonas ielā dzīvo detektīvs Šerloks Holmss?','Beikerstrītā','Oksfordstrītā','Flītstrītā'],
- [24,'Kuras grupas solists bija Fredijs Merkūrijs?','Queen','ABBA','The Beatles']
-]))
 if(typeof Image!=='undefined')for(let n=1;n<=24;n++){const image=new Image();image.src='quiz-assets/extra-'+String(n).padStart(2,'0')+'.webp'}
 // Seasonal rotation, with believable competing answers and a broader world flag pool.
 const flagNew=[
@@ -648,6 +638,20 @@ const festiveMusic=seasonal('Ziemassvētku mūzika',[
  [3,'Kurš komponēja dziesmu “White Christmas”?','Ērvings Berlins','Džordžs Gēršvins','Kols Porters'],
  [7,'Kāds bija dziesmas “Jingle Bells” sākotnējais nosaukums?','The One Horse Open Sleigh','A Winter Sleigh Ride','The Christmas Sleigh']
 ])
+festiveMusic.push(...seasonal('Ziemassvētku mūzika',[
+ [8,'Kura britu rokgrupa 1984. gadā izdeva dziesmu “Thank God It’s Christmas”?','Queen','Slade','Dire Straits'],
+ [3,'Kurš izpilda Ziemassvētku dziesmu “Driving Home for Christmas”?','Kriss Rī (Chris Rea)','Stings','Rodžers Teilors'],
+ [8,'Kurš no bijušajiem grupas The Beatles dalībniekiem izdeva “Wonderful Christmastime”?','Pols Makartnijs','Džordžs Harisons','Ringo Stārs'],
+ [3,'Ar kuru mākslinieci Džons Lenons ierakstīja dziesmu “Happy Xmas (War Is Over)”?','Joko Ono','Lindu Makartniju','Dženisu Džoplinu'],
+ [7,'Kurš mūziķis izpilda dziesmu “Step into Christmas”?','Eltons Džons','Deivids Bovijs','Rodžers Daltrijs'],
+ [3,'Kura grupa izpilda dziesmu “Merry Xmas Everybody”?','Slade','Wizzard','Sweet'],
+ [8,'Kura grupa izpilda Ziemassvētku dziesmu “I Wish It Could Be Christmas Everyday”?','Wizzard','Slade','Mud'],
+ [3,'Ar kuru dziedātāju grupa The Pogues ierakstīja “Fairytale of New York”?','Kirstija Makkola','Keita Buša','Anija Lenoksa'],
+ [8,'Kura dziedātāja 2014. gadā izdeva dziesmu “Santa Tell Me”?','Ariana Grande','Teilore Svifta','Selēna Gomesa'],
+ [3,'Kura izpildītāja 2011. gada albums saucas “Christmas” un tajā ir dziesma “It’s Beginning to Look a Lot Like Christmas”?','Maikls Bublē','Džošs Grobans','Robijs Viljamss'],
+ [7,'Kura Ziemassvētku dziesma ir Šeikina Stīvensa (Shakin’ Stevens) 1985. gada hits?','Merry Christmas Everyone','Mistletoe and Wine','Christmas Time (Don’t Let the Bells End)'],
+ [3,'Kura popgrupa 1994. gadā izdeva dziesmu “Stay Another Day”, kas kļuva par svētku laika hitu?','East 17','Take That','Boyzone']
+]))
 const festiveBooks=seasonal('Ziemas grāmatas',[
  [1,'Kurš tēls Čārlza Dikensa “Ziemassvētku dziesmā” bija Skrūdža mirušais darījumu partneris?','Džeikobs Mārlijs','Bobs Krečits','Freds'],
  [10,'Kurš autors sarakstīja “Ziemassvētku dziesmu” (A Christmas Carol)?','Čārlzs Dikenss','Roberts Luiss Stīvensons','Oskars Vailds'],
@@ -696,12 +700,31 @@ amend(3,'Grieķijas',['Urugvajas','Libērijas'])
 amend(3,'Bangladešas',['Pakistānas','Maldīvijas'])
 amend(3,'Kubas',['Puertoriko','Libērijas'])
 amend(3,'Rumānijas',['Moldovas','Andoras'])
-const worldFlags=bank[3].filter(q=>!['Francijas','Itālijas','Īrijas','Vācijas','Lietuvas','Igaunijas','Ukrainas','Japānas','Polijas','Somijas','Nīderlandes','Austrijas'].includes(q.a[0]))
-const nonEuropeanFlags=new Set([...flagNew,...worldFlags.filter(q=>['Jamaikas','Bangladešas','Seišelu','Panamas','Kubas','Dienvidāfrikas'].includes(q.a[0]))])
+const hardFlags=[...flagNew,...bank[3].filter(q=>['Seišelu','Panamas','Bangladešas'].includes(q.a[0]))]
+const familiarWorldFlags=bank[3].filter(q=>['Jamaikas','Kubas','Dienvidāfrikas','Japānas'].includes(q.a[0]))
+const nonEuropeanFlags=new Set([...hardFlags,...familiarWorldFlags])
+const europeanFlags=bank[3].filter(q=>!nonEuropeanFlags.has(q)&&q.a[0]!=='Gruzijas')
+const worldFlags=[...hardFlags,...familiarWorldFlags,...europeanFlags]
 const winterNature=bank[2].filter(q=>['Seši','Skābekļa atomi','32 °F','Arktikā'].includes(q.a[0]))
 const winterPlaces=bank[1].filter(q=>['Grenlande','Norvēģijā'].includes(q.a[0]))
-const seasonalGroups=[bank[0].filter(q=>!['Kevins','Rūdolfs','Coca-Cola'].includes(q.a[0])),festiveMusic,festiveBooks,festiveFilms,[...festiveCulture,...winterNature,...winterPlaces]]
-const activeBank=[...worldFlags,...seasonalGroups.flat()]
+const capitalFlag=(country,q,a)=>({cat:'Galvaspilsētas',q,a,img:bank[3].find(f=>f.a[0]===country).img})
+const capitalQuestions=[
+ ...bank[1].filter(q=>['Otava','Austrālijas','Turcijas'].includes(q.a[0])).map(q=>({...q,cat:'Galvaspilsētas'})),
+ capitalFlag('Bahamu salu','Kura ir Bahamu salu galvaspilsēta?',['Naso','Kingstona','Bridžtauna']),
+ capitalFlag('Sentlūsijas','Kura ir Sentlūsijas galvaspilsēta?',['Kastri','Rozō','Kingstauna']),
+ capitalFlag('Jamaikas','Kura ir Jamaikas galvaspilsēta?',['Kingstona','Kingstauna','Naso']),
+ capitalFlag('Trinidādas un Tobāgo','Kura ir Trinidādas un Tobāgo galvaspilsēta?',['Portofspeina','Džordžtauna','Bridžtauna']),
+ capitalFlag('Surinamas','Kura ir Surinamas galvaspilsēta?',['Paramaribo','Džordžtauna','Kajenna']),
+ capitalFlag('Maurīcijas','Kura ir Maurīcijas galvaspilsēta?',['Portluī','Viktorija','Moroni']),
+ capitalFlag('Maldīvijas','Kura ir Maldīvijas galvaspilsēta?',['Male','Kolombo','Viktorija']),
+ capitalFlag('Bangladešas','Kura ir Bangladešas galvaspilsēta?',['Daka','Katmandu','Islamabada']),
+ capitalFlag('Palau','Kura ir Palau galvaspilsēta?',['Ngerulmuda','Palikira','Madžuro']),
+ capitalFlag('Botsvānas','Kura ir Botsvānas galvaspilsēta?',['Gaborone','Vindhuka','Lusaka']),
+ capitalFlag('Samoas','Kura ir Samoa galvaspilsēta?',['Apija','Suva','Nukualofa']),
+ capitalFlag('Islandes','Kura ir Islandes galvaspilsēta?',['Reikjavīka','Torshavna','Nuuka'])
+]
+const seasonalGroups=[bank[0].filter(q=>!['Kevins','Rūdolfs','Coca-Cola'].includes(q.a[0])),festiveBooks,festiveFilms,[...festiveCulture,...winterNature,...winterPlaces]]
+const activeBank=[...worldFlags,...capitalQuestions,...festiveMusic,...seasonalGroups.flat()]
 if(typeof Image!=='undefined')for(let n=1;n<=12;n++){const image=new Image();image.src='quiz-assets/festive-'+String(n).padStart(2,'0')+'.webp'}
 
 
@@ -978,7 +1001,7 @@ function carveIce(onComplete){
  return ()=>{finished=true;clearTimeout(timer);overlay.remove()}
 }
 
-const REQUIRED=10
+const REQUIRED=13
 let iceUsed=false,iceCancel=null,giftUsed=false,giftCancel=null
 let phase='home',volume=true,ctx,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -998,7 +1021,7 @@ function home(){
  render('<section class="home-hero"><div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi iekļuvis sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katra cipara atšifrēšanai nepieciešamas 10 pareizas atbildes, tostarp trīs par valstu karogiem. Par pareizu atbildi iegūsti 5 sekundes, bet par nepareizu zaudē 10 sekundes. Iegūtais progress paliek!</p><p>Pēc pirmā cipara atšifrēšanas ekrāns aizsals: izgreb figūru, lai turpinātu. Laiks turpina ritēt. Pēc otrā cipara atšifrēšanas seko atslēgai un atrodi to zem dāvanas, kamēr laiks turpina ritēt. Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu nospiežot atvērtās slēdzenes ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katra cipara atšifrēšanai nepieciešamas 13 pareizas atbildes, tostarp trīs par valstu karogiem un viena par galvaspilsētu. Par pareizu atbildi iegūsti līdz 5 sekundēm (nepārsniedzot sākuma laiku), bet par nepareizu zaudē 10 sekundes. Iegūtais progress paliek!</p><p>Pēc pirmā cipara atšifrēšanas ekrāns aizsals: izgreb figūru, lai turpinātu. Laiks turpina ritēt. Pēc otrā cipara atšifrēšanas seko atslēgai un atrodi to zem dāvanas, kamēr laiks turpina ritēt. Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu nospiežot atvērtās slēdzenes ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
@@ -1098,18 +1121,35 @@ function drawQuestion(){
  document.querySelectorAll('.case-switch').forEach(el=>el.classList.remove('good','bad','pressed'));showProgress()
 }
 // Three flag milestones per digit; wrong answers keep the same milestone but draw a fresh question.
-const flagMilestones=new Set([1,4,7])
+const flagMilestones=new Set([2,6,10])
+const musicMilestones=new Set([1,5,11])
+const capitalMilestone=8
 function makeFestiveDeck(){
- return {flags:shuffle(worldFlags),groups:seasonalGroups.map(shuffle),turns:shuffle(seasonalGroups.map((_,i)=>i))}
+ return {hard:shuffle(hardFlags),familiar:shuffle(familiarWorldFlags),europe:shuffle(europeanFlags),
+  // Only 15% of games can show a European flag, once, on a randomly chosen digit.
+  europeDigit:Math.random()<.15?Math.floor(Math.random()*3):-1,europeUsed:false,
+  capitals:shuffle(capitalQuestions),music:shuffle(festiveMusic),
+  groups:seasonalGroups.map(shuffle),turns:shuffle(seasonalGroups.map((_,i)=>i))}
 }
 function chooseQuestion(){
  if(flagMilestones.has(progress)){
-  if(!deck.flags.length)deck.flags=shuffle(worldFlags)
-  if(progress!==4){
-   let i=deck.flags.findIndex(q=>nonEuropeanFlags.has(q))
-   if(i!==-1)return deck.flags.splice(i,1)[0]
+  if(progress===6&&hits===deck.europeDigit&&!deck.europeUsed&&deck.europe.length){
+   deck.europeUsed=true;return deck.europe.pop()
   }
-  return deck.flags.pop()
+  if(Math.random()<.12&&deck.familiar.length)return deck.familiar.pop()
+  if(!deck.hard.length){
+   if(deck.familiar.length)return deck.familiar.pop()
+   deck.hard=shuffle(hardFlags)
+  }
+  return deck.hard.pop()
+ }
+ if(progress===capitalMilestone){
+  if(!deck.capitals.length)deck.capitals=shuffle(capitalQuestions)
+  return deck.capitals.pop()
+ }
+ if(musicMilestones.has(progress)){
+  if(!deck.music.length)deck.music=shuffle(festiveMusic)
+  return deck.music.pop()
  }
  if(!deck.groups.some(g=>g.length))deck.groups=seasonalGroups.map(shuffle)
  if(!deck.turns.some(i=>deck.groups[i].length))deck.turns=shuffle(seasonalGroups.map((_,i)=>i).filter(i=>deck.groups[i].length))
@@ -1122,15 +1162,19 @@ function next(){
 }
 function answer(i){
  if(phase!=='play'||locked||modal.open)return
- if(performance.now()>=end)return finish(false)
+ const now=performance.now()
+ if(now>=end)return finish(false)
  locked=true
  let ok=order[i]===0
+ const prevEnd=end
+ end=ok?Math.min(end+5000,now+limit*1000):end-10000
+ const awarded=Math.max(0,end-prevEnd)
+ const bonus=awarded<50?'Laiks ir pilns.':'+'+(awarded>=4999?'5':(awarded/1000).toFixed(1).replace('.',','))+' s'
  document.querySelectorAll('.case-switch').forEach((el,j)=>{if(j===i)el.classList.add('pressed');if(order[j]===0)el.classList.add('good');else if(i===j)el.classList.add('bad')})
  if(ok){progress++;if(progress===REQUIRED){hits++;progress=0}bell(659,988)}else bell(196,147)
- $('#feedback').textContent=ok?'Pareizi! +5 s':'Nepareizi! −10 s · Pareizi — '+question.a[0]
+ $('#feedback').textContent=ok?'Pareizi! '+bonus:'Nepareizi! −10 s · Pareizi — '+question.a[0]
  $('#feedback').style.color=ok?'var(--mint)':'#ffb3a5'
  showProgress()
- end+=ok?5000:-10000
  if(hits===3)return finish(true)
  clearInterval(tick)
  let left=end-performance.now()
