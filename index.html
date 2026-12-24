@@ -237,7 +237,8 @@ body.case-active .grid{
 }
 
 .case-screen .choice{cursor:default;user-select:none;transition:none}
-.case-screen .crt .quiz-photo{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(.91) contrast(1.05);margin:0}
+.case-screen .crt .photo-backdrop{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(19px) saturate(.7) brightness(.53);opacity:.85;pointer-events:none}
+.case-screen .crt .quiz-photo{display:block;position:relative;width:100%;height:100%;object-fit:contain;filter:saturate(.82) contrast(1.05);margin:0}
 /* Brass hardware and a separate circuit-board mode. */
 .case-shell{--case-line:#d8b872;--case-dim:#92cabb;--case-brass:#e9c779}
 .case-lid,.case-controls{box-shadow:0 0 15px #e9c77912,inset 0 0 26px #00241e}
@@ -417,7 +418,10 @@ bank.push(flags.map(([a,b,c,pattern,ratio=1.5])=>{
  return {cat:'Karogi',q:'Kuras valsts karogs tas ir?',a:[a,b,c],img:'<svg class="flag" style="background:white" viewBox="0 0 '+ratio*100+' 100">'+art+'</svg>'}
 }))
 // Photographs from the supplied Christmas quiz, displayed inside the CRT.
-const photo=(n)=>'<img class="quiz-photo" src="quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp" alt="Jautājuma attēls" decoding="async">'
+const photo=(n)=>{
+ const src='quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp'
+ return '<div class="photo-backdrop" aria-hidden="true" style="background-image:url('+src+')"></div><img class="quiz-photo" src="'+src+'" alt="Jautājuma ilustrācija" decoding="async">'
+}
 const existingPhotoQuestions=[["Kurā valstī atrodas mans ciemats pie Rovaniemi?", 1], ["Kura dzēriena Ziemassvētku reklāmās redzamas izgaismotas sarkanas kravas mašīnas?", 2], ["Kurā salu valstī bērnus apciemo 13 Ziemassvētku jokdari?", 3], ["Kurā valstī raganiņa Befana bērniem zeķēs atstāj saldumus?", 4], ["Kā sauc ziemeļbriedi ar mirdzošo sarkano degunu?", 5]]
 for(const [q,n] of existingPhotoQuestions){
  const item=bank[0].find(x=>x.q===q)
@@ -433,8 +437,17 @@ const extraPhotos=[
 ]
 bank[0].push(...extraPhotos)
 bank[1].push({cat:'Ģeogrāfija',q:'Kurā Baltijas valstu galvaspilsētā atrodas attēlā redzamais Rātslaukums?',a:['Rīgā','Tallinā','Viļņā'],img:photo(11)})
-// Start loading the small image files before a round begins.
-if(typeof Image!=='undefined')for(let n=1;n<=11;n++){const image=new Image();image.src='quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp'}
+// Thematic cinematic art for each question without a supplied photograph.
+const illustrationNumbers=[
+ [null,null,null,12,13,null,14,15,16,null,17,18],
+ [19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],
+ [35,36,37,38,39,40,41,42,43,44,45,46]
+]
+illustrationNumbers.forEach((numbers,group)=>numbers.forEach((n,i)=>{
+ if(n!==null)bank[group][i].img=photo(n)
+}))
+// Preload on the home screen so the timer never waits on the image.
+if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();image.src='quiz-assets/photo-'+String(n).padStart(2,'0')+'.webp'}
 </script>
 <script>
 const REQUIRED=10
