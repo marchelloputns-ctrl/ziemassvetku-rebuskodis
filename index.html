@@ -324,11 +324,28 @@ body.case-active .grid{
 .confirm-actions button{margin:0;min-width:110px;font:700 16px/1.1 Georgia,serif;padding:12px 20px;border-radius:8px}
 .confirm-actions #jail-no{border:1px solid #d8b872;background:#092e29;color:#f5dc9e}
 @media(max-width:560px){.case-shell #normal-controls .case-jail-frame{margin-top:9px}.case-shell #normal-controls .case-jail-frame #jail{width:39px;height:39px;min-width:39px}.case-shell #normal-controls .case-jail-frame #jail svg{width:21px;height:21px}}
+/* Home screen: one center line for the emblem, eyebrow, title and actions. */
+body:not(.online) main{width:min(94%,760px);padding:clamp(12px,3vh,28px) 0}
+.home-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;width:100%;margin-inline:auto}
+.home-emblem{display:block;width:clamp(64px,9vw,86px);height:auto;aspect-ratio:1;margin:0 auto 15px;flex:none}
+.home-hero .tag{display:grid;grid-template-columns:clamp(30px,6vw,62px) auto clamp(30px,6vw,62px);align-items:center;justify-content:center;gap:12px;width:fit-content;margin:0 auto;line-height:1.5}
+.home-hero .tag:before,.home-hero .tag:after{width:100%;margin:0}
+.home-hero h1{display:flex;flex-direction:column;align-items:center;gap:.07em;margin:19px auto 0;width:100%;font-size:clamp(29px,9.5vw,82px);font-weight:400;line-height:1.05;letter-spacing:-.04em}
+.home-hero h1 span,.home-hero h1 i{display:block;max-width:100%;font-size:inherit;line-height:inherit;white-space:nowrap}
+.home-hero h1 i{color:var(--gold)}
+.home-hero p{margin:23px auto 25px;line-height:1.55;max-width:460px;padding:0 10px}
+.home-hero #start{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin:0 auto;width:min(100%,240px);min-width:0}
+.home-hero #start .home-arrow{font-size:18px;line-height:1;display:grid;place-items:center}
+.home-hero #rules{margin:12px auto 0;padding:8px 12px;line-height:1.4}
+header .corner-control,footer .corner-control{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:148px;min-height:34px;padding:6px 12px;font:12px/1.35 system-ui,sans-serif;letter-spacing:.3px}
+.corner-control .corner-symbol{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;font:14px/1 system-ui,sans-serif;letter-spacing:0}
+.corner-control .corner-label{display:block;line-height:1.35;white-space:nowrap}
+@media(max-width:440px){.home-hero .tag{gap:9px}.home-hero h1{margin-top:16px}.home-hero p{margin:18px auto 20px}.home-emblem{margin-bottom:12px}header .corner-control,footer .corner-control{min-width:142px}}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
-<header><button id="audio">♫ &nbsp; Skaņa ieslēgta</button></header>
+<header><button id="audio" class="corner-control"><span class="corner-symbol" aria-hidden="true">♫</span><span class="corner-label" id="audio-label">Skaņa ieslēgta</span></button></header>
 <main id="app"></main>
-<footer><button id="settings">⚙ &nbsp; Iestatījumi</button></footer>
+<footer><button id="settings" class="corner-control"><span class="corner-symbol" aria-hidden="true">⚙</span><span class="corner-label">Iestatījumi</span></button></footer>
 <dialog id="modal"></dialog>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -483,13 +500,13 @@ function bell(...notes){
  osc.frequency.value=f;gain.gain.setValueAtTime(.08,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.7)
  osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.75)})
 }
-$('#audio').onclick=()=>{volume=!volume;$('#audio').textContent=volume?'♫  Skaņa ieslēgta':'♫  Skaņa izslēgta';bell(660)}
+$('#audio').onclick=()=>{volume=!volume;$('#audio-label').textContent=volume?'Skaņa ieslēgta':'Skaņa izslēgta';bell(660)}
 function render(html){app.innerHTML=html}
 function home(){
  document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
  $('#settings').hidden=false
- let flake='<svg width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.5">'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 0V-45M-8 -34L0 -26 8 -34M-12 -26L0 -15 12 -26M0 -16L14 -8"/><circle cy="-46" r="2"/><path d="M0 -6L5 -12 0 -18 -5 -12Z"/></g>').join('')+'</svg>'
- render(flake+'<div class="tag">Misija:</div><h1>Ziemassvētku <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start">Spēlēt &nbsp; →</button><button class="link" id="rules">Kā spēlēt?</button>')
+ let flake='<svg class="home-emblem" aria-hidden="true" width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.5">'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 0V-45M-8 -34L0 -26 8 -34M-12 -26L0 -15 12 -26M0 -16L14 -8"/><circle cy="-46" r="2"/><path d="M0 -6L5 -12 0 -18 -5 -12Z"/></g>').join('')+'</svg>'
+ render('<section class="home-hero">'+flake+'<div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
  modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu ar atslēgas ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
