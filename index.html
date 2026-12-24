@@ -505,7 +505,7 @@ function render(html){app.innerHTML=html}
 function home(){
  document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
  $('#settings').hidden=false
- let flake='<svg class="home-emblem" aria-hidden="true" width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.5">'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 0V-45M-8 -34L0 -26 8 -34M-12 -26L0 -15 12 -26M0 -16L14 -8"/><circle cy="-46" r="2"/><path d="M0 -6L5 -12 0 -18 -5 -12Z"/></g>').join('')+'</svg>'
+ let flake='<svg class="home-emblem" aria-hidden="true" width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -11 9.526 -5.5 9.526 5.5 0 11 -9.526 5.5 -9.526 -5.5Z"/>'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 -11V-44M-8 -37L0 -29 8 -37M-12 -28L0 -16 12 -28"/><circle cx="0" cy="-46" r="2"/></g>').join('')+'</svg>'
  render('<section class="home-hero">'+flake+'<div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
