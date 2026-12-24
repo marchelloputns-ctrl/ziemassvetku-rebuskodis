@@ -338,6 +338,29 @@ header .corner-control,footer .corner-control{display:inline-flex;align-items:ce
 @media(max-width:440px){.home-hero .tag{gap:9px}.home-hero h1{margin-top:16px}.home-hero p{margin:18px auto 20px}.home-emblem{margin-bottom:12px}header .corner-control,footer .corner-control{min-width:142px}}
 /* Fine woodgrain beneath the answer hardware, not the CRT or wire board. */
 .case-shell:not(.jail-mode) .case-controls::before{content:'';position:absolute;inset:1px;z-index:-1;border-radius:inherit;pointer-events:none;background:url("quiz-assets/wood-grain.webp") center center/100% 100% no-repeat;filter:grayscale(1) invert(1) sepia(1) saturate(1.7);mix-blend-mode:screen;opacity:.22}
+/* User's frozen-screen effect, scoped to the one-time ice challenge. */
+@property --sals { syntax: "<percentage>"; inherits: true; initial-value: 110%; }
+.ledus.spele{position:fixed;inset:0;z-index:50;isolation:isolate;pointer-events:auto;touch-action:none;user-select:none;overscroll-behavior:contain;outline:none;cursor:url("quiz-assets/ice-pick.svg") 3 29,crosshair;animation:ice-appear .9s ease-out both}
+.ledus.spele *{cursor:inherit}
+.ledus.spele::before,.ledus.spele::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;-webkit-mask:radial-gradient(ellipse at center,rgba(0,0,0,.60),#000 85%);mask:radial-gradient(ellipse at center,rgba(0,0,0,.60),#000 85%)}
+.ledus.spele::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .84 0 0 0 0 .97 0 0 0 0 .96 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .84 0 0 0 0 .97 0 0 0 0 .96 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(190,240,230,.38),rgba(111,240,204,.12) 40%,rgba(220,250,255,.35));backdrop-filter:blur(4px) brightness(1.13)}
+.ledus.spele::after{box-shadow:inset 0 0 90px 30px rgba(225,252,248,.72),inset 0 0 200px 60px rgba(111,240,204,.28);animation:ice-glimmer 3s ease-in-out infinite alternate}
+.ice-shape{position:absolute;z-index:2;left:50%;top:52%;transform:translate(-50%,-50%);width:min(78vmin,560px,calc(100svh - 155px));height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;touch-action:none}
+.ice-guide{stroke:#08261f;stroke-width:.7;stroke-dasharray:1.6 2.4;stroke-opacity:.63}
+.ice-trace{fill:none;stroke:#e8fffa;stroke-width:.53;stroke-opacity:.45;stroke-linecap:round;stroke-linejoin:round}
+.ice-key-cursor{fill:#f4d184;stroke:#08261f;stroke-width:.2}
+.ice-notice{position:absolute;z-index:3;top:clamp(12px,4vh,36px);left:50%;transform:translateX(-50%);width:min(91vw,440px);padding:12px 18px 14px;border:1px solid #d8b872;border-radius:12px;background:#08261ff5;color:#f6ead0;box-shadow:0 6px 26px #001c16a8;text-align:center;pointer-events:none}
+.ice-notice h2{margin:0 0 4px;font:normal clamp(21px,4.5vw,29px)/1.15 Georgia,serif;letter-spacing:-.02em;color:#ffebc4}
+.ice-notice p{margin:0 auto 8px;font-size:12px;color:#d4e5e0;line-height:1.35}
+.ice-progress{display:flex;align-items:center;gap:12px;font:700 13px/1 monospace;color:#8effdd}
+.ice-progress-track{height:4px;flex:1;background:#ffffff25;border-radius:4px;overflow:hidden}
+.ice-progress-track span{height:100%;display:block;background:#8effdd;border-radius:4px;transition:width .1s}
+.ledus.atkust{animation:ice-melt .9s ease-in forwards}
+@keyframes ice-appear{from{opacity:0}to{opacity:1}}
+@keyframes ice-glimmer{from{opacity:.68}to{opacity:1}}
+@keyframes ice-melt{to{opacity:0;transform:scale(1.08);filter:brightness(1.35)}}
+@media(max-height:500px){.ice-notice{top:8px;padding:8px 12px}.ice-notice p{margin-bottom:5px}.ice-shape{top:60%;width:min(61vmin,430px)}}
+@media(prefers-reduced-motion:reduce){.ledus.spele,.ledus.spele::after,.ledus.atkust{animation:none!important}}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio" class="corner-control"><span class="corner-symbol" aria-hidden="true">♫</span><span class="corner-label" id="audio-label">Skaņa ieslēgta</span></button></header>
@@ -487,7 +510,89 @@ illustrationNumbers.forEach((numbers,group)=>numbers.forEach((n,i)=>{
 if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();image.src=imagePath(n)}
 </script>
 <script>
+// The supplied ice carving mini-game; only invoked at the first-digit milestone.
+const ICE_FORMS=[
+ {name:'egli',path:'M50 8L72 38H62L80 62H68L86 82H56V94H44V82H14L32 62H20L38 38H28Z'},
+ {name:'sniegavīru',path:'M40 38A18 18 0 1 1 60 38A28 28 0 1 1 40 38Z'},
+ {name:'bumbulīti',path:'M44 26V14H56V26A34 34 0 1 1 44 26Z'}
+]
+function carveIce(onComplete){
+ const form=ICE_FORMS[Math.floor(Math.random()*ICE_FORMS.length)]
+ const overlay=document.createElement('div')
+ overlay.className='ledus spele'
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Aizsalis ekrāns. Izgreb kontūru ar peli, pirkstu vai bulttaustiņiem. Turi Shift, lai pārvietotu cirtnīti bez grebšanas.');overlay.tabIndex=-1
+ overlay.innerHTML='<div class="ice-notice"><h2>Izgreb '+form.name+'</h2><p>Turi nospiestu peli vai velc ar pirkstu pa kontūru. Laiks apturēts.</p><div class="ice-progress"><div class="ice-progress-track" aria-hidden="true"><span style="width:0%"></span></div><span class="ice-percent" aria-live="polite">0%</span></div></div><svg class="ice-shape" viewBox="0 0 100 100" aria-hidden="true"><path class="ice-guide" d="'+form.path+'"/><g class="ice-strokes"></g><circle class="ice-key-cursor" r="1" cx="50" cy="50" visibility="hidden"/></svg>'
+ document.body.appendChild(overlay)
+ overlay.focus({preventScroll:true})
+ const svg=overlay.querySelector('svg'),guide=overlay.querySelector('.ice-guide'),strokes=overlay.querySelector('.ice-strokes'),percent=overlay.querySelector('.ice-percent'),bar=overlay.querySelector('.ice-progress-track span')
+ const total=120,threshold=108,length=guide.getTotalLength()
+ const remaining=new Set(Array.from({length:total},(_,i)=>guide.getPointAtLength(length*i/total)))
+ let finished=false,pointer=null,prev=null,trace=null,traceD='',timer=null
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
+ function newStroke(p){
+  trace=document.createElementNS(svg.namespaceURI,'path')
+  trace.setAttribute('class','ice-trace')
+  traceD='M'+p.x.toFixed(2)+' '+p.y.toFixed(2)
+  trace.setAttribute('d',traceD);strokes.appendChild(trace)
+ }
+ function updateProgress(){
+  const complete=total-remaining.size
+  const p=Math.min(100,Math.floor(complete/threshold*100))
+  percent.textContent=p+'%';bar.style.width=p+'%'
+  if(complete>=threshold&&!finished){
+   finished=true;pointer=null;prev=null
+   overlay.querySelector('h2').textContent='Ekrāns atkusis!'
+   overlay.querySelector('p').textContent='Savienojums atjaunots.'
+   overlay.classList.add('atkust')
+   timer=setTimeout(()=>{overlay.remove();onComplete()},reduce?80:900)
+  }
+ }
+ function draw(p){
+  if(finished)return
+  const a=prev||p
+  if(!trace)newStroke(p)
+  traceD+=' L'+p.x.toFixed(2)+' '+p.y.toFixed(2)
+  trace.setAttribute('d',traceD)
+  const steps=Math.max(1,Math.ceil(Math.hypot(p.x-a.x,p.y-a.y)/1.5))
+  for(let i=0;i<=steps;i++){
+   const x=a.x+(p.x-a.x)*i/steps,y=a.y+(p.y-a.y)*i/steps
+   remaining.forEach(q=>{if(Math.hypot(q.x-x,q.y-y)<3.7)remaining.delete(q)})
+  }
+  prev=p;updateProgress()
+ }
+ function local(e){
+  const matrix=svg.getScreenCTM()
+  if(!matrix)return null
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse())
+ }
+ overlay.addEventListener('pointerdown',e=>{
+  if(finished||pointer!==null||e.button!==0)return
+  const p=local(e);if(!p)return
+  if(p.x<0||p.x>100||p.y<0||p.y>100)return
+  e.preventDefault();pointer=e.pointerId;prev=null;trace=null
+  overlay.setPointerCapture(e.pointerId);draw(p)
+ })
+ overlay.addEventListener('pointermove',e=>{if(e.pointerId!==pointer||finished)return;const p=local(e);if(p)draw(p)})
+ function stop(e){if(e.pointerId!==pointer)return;pointer=null;prev=null;trace=null}
+ overlay.addEventListener('pointerup',e=>{if(e.pointerId===pointer&&!finished){const p=local(e);if(p)draw(p)}stop(e)})
+ overlay.addEventListener('pointercancel',stop);overlay.addEventListener('lostpointercapture',stop)
+ // Keyboard carving: arrow keys move the chisel; Shift only moves it without marking.
+ let keyPoint={x:50,y:50},keyStarted=false
+ overlay.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();return}
+  if(finished||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  const keyCursor=overlay.querySelector('.ice-key-cursor')
+  if(!keyStarted){keyPoint={x:guide.getPointAtLength(0).x,y:guide.getPointAtLength(0).y};keyStarted=true;prev=null;trace=null}
+  keyPoint={x:clamp(keyPoint.x+(e.key==='ArrowRight'?1.5:e.key==='ArrowLeft'?-1.5:0),0,100),y:clamp(keyPoint.y+(e.key==='ArrowDown'?1.5:e.key==='ArrowUp'?-1.5:0),0,100)}
+  keyCursor.setAttribute('visibility','visible');keyCursor.setAttribute('cx',keyPoint.x);keyCursor.setAttribute('cy',keyPoint.y)
+  if(e.shiftKey){prev=null;trace=null;return}draw(keyPoint)
+ })
+ return ()=>{finished=true;clearTimeout(timer);overlay.remove()}
+}
+
 const REQUIRED=10
+let iceUsed=false,iceCancel=null
 let phase='home',volume=true,ctx,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function bell(...notes){
@@ -500,13 +605,14 @@ function bell(...notes){
 $('#audio').onclick=()=>{volume=!volume;$('#audio-label').textContent=volume?'Skaņa ieslēgta':'Skaņa izslēgta';bell(660)}
 function render(html){app.innerHTML=html}
 function home(){
+ stopIce();
  document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
  $('#settings').hidden=false
  let flake='<svg class="home-emblem" aria-hidden="true" width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -11 9.526 -5.5 9.526 5.5 0 11 -9.526 5.5 -9.526 -5.5Z"/>'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 -11V-44M-8 -37L0 -29 8 -37M-12 -28L0 -16 12 -28"/><circle cx="0" cy="-46" r="2"/></g>').join('')+'</svg>'
  render('<section class="home-hero">'+flake+'<div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
- modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu ar atslēgas ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
+ modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katram ciparam vajag 10 pareizas atbildes. Pareiza atbilde dod +5 sekundes, kļūda atņem 10 sekundes. Iegūtais progress paliek!</p><p>Pēc pirmā cipara ekrāns aizsals: izgreb figūru, lai turpinātu (taimeris šajā brīdī ir apturēts). Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu ar atslēgas ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
  modal.querySelector('button').onclick=()=>modal.close();modal.showModal()}
 }
 $('#settings').onclick=()=>{
@@ -516,6 +622,7 @@ $('#settings').onclick=()=>{
  modal.querySelector('.link').onclick=()=>modal.close();modal.showModal()
 }
 function start(){
+ stopIce();iceUsed=false
  document.body.classList.remove('case-active');document.body.classList.add('online');phase='intro';$('#settings').hidden=true
  code=custom||String(Math.floor(Math.random()*1000)).padStart(3,'0')
  let groups=bank.map(shuffle)
@@ -603,7 +710,24 @@ function answer(i){
  $('#clock').textContent=Math.max(0,left/1000).toFixed(1).replace('.',',')+' s'
  $('#bar').style.width=Math.min(100,left/limit/10)+'%'
  // Let players read the feedback without losing time.
- delay=setTimeout(()=>{end=performance.now()+left;next();update();tick=setInterval(update,50)},ok?700:1200)
+ delay=setTimeout(()=>continueRound(left),ok?700:1200)
+}
+function stopIce(){
+ if(iceCancel){iceCancel();iceCancel=null}
+ app.inert=false
+}
+function continueRound(left,fromJail=false){
+ if(fromJail)setJailView(false)
+ const resume=()=>{
+  if(phase==='end'||phase==='home')return
+  app.inert=false;iceCancel=null
+  end=performance.now()+left;phase='play';next();update();tick=setInterval(update,50)
+  if(fromJail){$('#feedback').textContent='Sistēma apieta! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'}
+ }
+ if(hits===1&&!iceUsed){
+  iceUsed=true;phase='ice';clearInterval(tick);showProgress();app.inert=true
+  iceCancel=carveIce(resume)
+ }else resume()
 }
 const puzzles=[
  {hint:'Drošā vada numurs ir nākamais skaitlis virknē: 2, 4, 8, 16, …',correct:32,other:[20,24,36]},
@@ -675,11 +799,11 @@ function cutWire(n,el){
  $('#back-question').disabled=true;showProgress()
  delay=setTimeout(()=>{
   if(hits===3)return finish(true)
-  end=performance.now()+left;phase='play';setJailView(false);next();update();tick=setInterval(update,50)
-  $('#feedback').textContent='Sistēma apieta! Cipars atšifrēts.';$('#feedback').style.color='var(--mint)'
+  continueRound(left,true)
  },reduce?80:450)
 }
 function finish(win,reason='time'){
+ stopIce();
  if(modal.open)modal.close()
  clearInterval(tick);clearTimeout(delay);document.body.classList.remove('case-active');phase='end'
  bell(...(win?[523,659,784,1047]:[330,247,165]))
