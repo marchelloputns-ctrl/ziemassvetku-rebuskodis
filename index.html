@@ -1013,20 +1013,52 @@ function carveIce(onComplete){
 
 const REQUIRED=13
 let iceUsed=false,iceCancel=null,giftUsed=false,giftCancel=null
-let phase='home',volume=true,ctx,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
+let phase='home',volume=true,limit=45,custom='',code,deck,index,hits,progress,jailUsed,puzzle,end,tick,delay,locked,order,question
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function bell(...notes){
- if(!volume||!window.AudioContext)return
- ctx??=new AudioContext()
- notes.forEach((f,i)=>{let osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.12
- osc.frequency.value=f;gain.gain.setValueAtTime(.08,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.7)
- osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.75)})
+// Uploaded holiday recording and independent feedback effects.
+const makeAudio=(src,loop=false)=>{
+ if(typeof Audio==='undefined')return null
+ const media=new Audio(src);media.preload='auto';media.loop=loop;return media
 }
-$('#audio').onclick=()=>{volume=!volume;$('#audio-label').textContent=volume?'Skaņa ieslēgta':'Skaņa izslēgta';bell(660)}
+const bgMusic=makeAudio('quiz-assets/audio/winter-lofi.mp3',true)
+const soundFX={correct:makeAudio('quiz-assets/audio/correct.mp3'),wrong:makeAudio('quiz-assets/audio/wrong.mp3'),error:makeAudio('quiz-assets/audio/error.mp3')}
+let audioUnlocked=false,gameFailed=false
+const tryPlay=media=>{
+ if(!media)return
+ try{const playing=media.play();if(playing&&playing.catch)playing.catch(()=>{})}catch(e){}
+}
+function stopEffects(){
+ for(const media of Object.values(soundFX))if(media){media.pause();media.currentTime=0}
+}
+function syncMusic(){
+ if(!bgMusic)return
+ if(!volume||!audioUnlocked||gameFailed){bgMusic.pause();return}
+ bgMusic.volume=phase==='home'||phase==='end'?.30:.23
+ if(bgMusic.paused)tryPlay(bgMusic)
+}
+function playSound(kind){
+ if(!volume)return
+ const media=soundFX[kind];if(!media)return
+ stopEffects();media.volume=kind==='error'?.82:.70
+ tryPlay(media)
+}
+// Browser autoplay restrictions require a user gesture before starting the background track.
+function unlockAudio(){if(!audioUnlocked){audioUnlocked=true;syncMusic()}}
+addEventListener('click',unlockAudio)
+addEventListener('keydown',unlockAudio)
+$('#audio').setAttribute('aria-pressed','true')
+$('#audio').onclick=()=>{
+ audioUnlocked=true;volume=!volume
+ $('#audio-label').textContent=volume?'Skaņa ieslēgta':'Skaņa izslēgta'
+ $('#audio').setAttribute('aria-pressed',String(volume))
+ if(!volume)stopEffects()
+ syncMusic()
+}
 function render(html){app.innerHTML=html}
 function home(){
+ gameFailed=false;stopEffects();
  stopIce();
- document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
+ document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay);syncMusic()
  $('#settings').hidden=false
  render('<section class="home-hero"><div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi iekļuvis sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
@@ -1041,11 +1073,12 @@ $('#settings').onclick=()=>{
  modal.querySelector('.link').onclick=()=>modal.close();modal.showModal()
 }
 function start(){
+ gameFailed=false;audioUnlocked=true;stopEffects();
  stopIce();iceUsed=false;giftUsed=false
  document.body.classList.remove('case-active');document.body.classList.add('online');phase='intro';$('#settings').hidden=true
  code=custom||String(Math.floor(Math.random()*1000)).padStart(3,'0')
  deck=makeFestiveDeck()
- index=hits=progress=0;jailUsed=false;puzzle=null;bell(440,660)
+ index=hits=progress=0;jailUsed=false;puzzle=null;syncMusic()
  render('<div class="panel"><div class="tag">Ziemeļpola serveris</div><pre></pre><button class="link">Izlaist →</button></div>')
  let lines=['> Meklēju rūķu tīklu…','> Savienojums izveidots.','> Anonīmais biedrs ir pieslēdzies.'],i=0
  function log(){if(i===3)return begin();$('pre').textContent+=lines[i++]+'\n';delay=setTimeout(log,reduce?100:630)}
@@ -1191,7 +1224,7 @@ function answer(i){
  const awarded=Math.max(0,end-prevEnd)
  const bonus=awarded<50?'Laiks ir pilns.':'+'+(awarded>=4999?'5':(awarded/1000).toFixed(1).replace('.',','))+' s'
  document.querySelectorAll('.case-switch').forEach((el,j)=>{if(j===i)el.classList.add('pressed');if(order[j]===0)el.classList.add('good');else if(i===j)el.classList.add('bad')})
- if(ok){progress++;if(progress===REQUIRED){hits++;progress=0}bell(659,988)}else bell(196,147)
+ if(ok){progress++;if(progress===REQUIRED){hits++;progress=0}playSound('correct')}else playSound('wrong')
  $('#feedback').textContent=ok?'Pareizi! '+bonus:'Nepareizi! −10 s · Pareizi — '+question.a[0]
  $('#feedback').style.color=ok?'var(--mint)':'#ffb3a5'
  showProgress()
@@ -1303,7 +1336,7 @@ function cutWire(n,el){
  if(performance.now()>=end)return finish(false)
  jailUsed=true
  if(n!==puzzle.correct)return finish(false,'wire')
- hits++;progress=0;bell(440,660,880)
+ hits++;progress=0;playSound('correct')
  phase='jail-cut';clearInterval(tick);let left=end-performance.now()
  if(el)el.classList.add('is-cut')
  $('.circuit-board').classList.add('cut-ok')
@@ -1319,7 +1352,8 @@ function finish(win,reason='time'){
  stopIce();
  if(modal.open)modal.close()
  clearInterval(tick);clearTimeout(delay);document.body.classList.remove('case-active');phase='end'
- bell(...(win?[523,659,784,1047]:[330,247,165]))
+ gameFailed=!win;syncMusic();
+ if(!win)playSound('error')
  render('<div class="panel"><div class="tag">'+(win?'Piekļuve atļauta':reason==='wire'?'Sistēmas apiešana neizdevās':'Laiks beidzies')+'</div><h2>'+(win?'Tavs slepenais kods':reason==='wire'?'Trauksme! Pārgriezts nepareizais vads.':'Galvenais rūķis tevi pamanīja!')+'</h2><div class="slots"></div><p>'+(win?'Priecīgus Ziemassvētkus!<br>Paldies par spēli!':'Atklāti '+hits+' no 3 cipariem. Pamēģini vēlreiz!')+'</p><button class="primary">Spēlēt vēlreiz</button><button class="link">Sākums</button></div>')
  slots();$('.primary').onclick=start;$('.link').onclick=home
 }
