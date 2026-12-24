@@ -305,7 +305,7 @@ body.case-active header{padding:9px 3vw 5px}
 .case-switch.good .switch-light{color:#ccffce;background:radial-gradient(circle,#7aff9255,transparent 76%);filter:drop-shadow(0 0 5px #55ff8f)}
 .case-switch.bad .switch-light{color:#ffb5a0;background:radial-gradient(circle,#ff613b55,transparent 76%);filter:drop-shadow(0 0 5px #fa4f47)}
 /* Discreet jailbreak control under the leftmost answer switch. */
-.case-shell #normal-controls .case-jail-frame{display:flex;align-items:center;width:fit-content;margin:12px auto 0 0;padding:0;border:none;background:none;box-shadow:none}
+.case-shell #normal-controls .case-jail-frame{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px auto 0;padding:0 14px;border:none;background:none;box-shadow:none}
 .case-shell #normal-controls .case-jail-frame:before,.case-shell #normal-controls .case-jail-frame:after{display:none}
 .case-shell #normal-controls .case-jail-frame #jail{width:43px;height:43px;min-width:43px;margin:0;padding:0;gap:0;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 12px #f1ca671d,0 0 7px #f1ca6726;color:#f1ce7b;font-size:22px}
 .case-shell #normal-controls .case-jail-frame #jail svg{width:24px;height:24px}
@@ -334,9 +334,9 @@ body:not(.online) main{width:min(94%,760px);padding:clamp(12px,3vh,28px) 0}
 .home-hero #start,.home-hero #rules{height:56px;width:min(100%,240px);min-width:0}
 .home-hero #rules{display:flex;align-items:center;justify-content:center;margin:12px auto 0;padding:15px 34px;border:1px solid #91b6a46e;border-radius:40px;background:linear-gradient(115deg,#154c3d,#0a322a);color:#e7f2e6;font-size:16px;font-weight:650;line-height:1.4}
 .home-hero #rules:hover{border-color:#b6dccb;background:linear-gradient(115deg,#1d604c,#0f3f34)}
-.gift-lock{position:absolute;right:30px;bottom:26px;width:43px;height:43px;pointer-events:none;z-index:2}
+.gift-lock{position:relative;width:43px;height:43px;flex:none;pointer-events:none;z-index:2}
 .gift-lock[hidden]{display:none}
-@media(max-width:560px){.gift-lock{right:22px;bottom:19px;width:39px;height:39px}}
+@media(max-width:560px){.gift-lock{width:39px;height:39px}.case-shell #normal-controls .case-jail-frame{padding-inline:10px}}
 
 header .corner-control,footer .corner-control{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:148px;min-height:34px;padding:6px 12px;font:12px/1.35 system-ui,sans-serif;letter-spacing:.3px}
 .corner-control .corner-symbol{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;font:14px/1 system-ui,sans-serif;letter-spacing:0}
@@ -536,6 +536,7 @@ if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();ima
 
   // slēdzene tādā pašā stilā kā kreisā poga
   const SLEDZENE = `<div class="dv-sl">${svg('0 0 24 24', '<path fill="none" stroke="#f3d995" stroke-width="1.6" stroke-linejoin="round" d="M9.8 12.4a4.5 4.5 0 1 1 4.4 0L16 19.5H8z"/>')}</div>`;
+  window.giftLockArt = SLEDZENE;
   // atslēgas galva, skatoties tieši uz slēdzeni
   const GALVA = svg('0 0 60 60', `<g fill="#08261f" stroke="#f3d995" stroke-width="5"><circle cx="30" cy="13" r="10"/><circle cx="30" cy="47" r="10"/><circle cx="47" cy="30" r="7"/><circle cx="30" cy="30" r="11" fill="#f3d995"/></g>`);
 
@@ -562,8 +563,8 @@ if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();ima
   .dv-s svg{display:block;width:100%}
   .dv-p{border-radius:50%;background:radial-gradient(#fff6dc,rgba(233,200,138,.5) 55%,transparent 72%);animation-duration:1.1s}
   @keyframes dv-puf{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--g)) scale(1.3);opacity:0}}
-  .dv-sl{position:relative;box-sizing:border-box;width:100%;height:100%;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;
-    background:linear-gradient(160deg,#0c3024,#071f18) padding-box,linear-gradient(135deg,#f3d995,#8a7a48 45%,#6ff0cc 75%,#e9c88a) border-box;box-shadow:inset 0 0 8px #0006}
+  .dv-sl{position:relative;box-sizing:border-box;width:100%;height:100%;display:grid;place-items:center;border:1.6px solid #e8c97e;border-radius:8px;
+    background:#08291e;box-shadow:inset 0 0 12px #f1ca671d,0 0 7px #f1ca6726}
   .dv-sl>svg{width:55%;height:55%}
   .dv-sl>.dv-g{position:absolute;inset:-20%}
   .dv-g svg{display:block;width:100%;height:100%}
@@ -841,7 +842,7 @@ function begin(){
  render('<div class="case-shell" data-koferis>'+
  '<section class="case-lid">'+screws+'<div class="case-screen"><div class="case-timer"><div class="row"><small>Atlikušais laiks</small><span class="digital" id="clock"></span></div><div class="track"><div id="bar"></div></div></div><div id="question-area"><div id="task"></div><div id="answers" role="list" aria-label="Atbilžu varianti"></div><div id="feedback" aria-live="polite"></div></div><div id="jail-area" hidden></div><div class="code-area"><small>Atšifrētais kods</small><div class="slots" aria-label="Kods"></div><div id="progress"></div><button class="link" id="back-question" hidden>Atgriezties pie jautājuma</button></div></div></section>'+
  '<div class="case-bridge" aria-hidden="true"><span class="case-hinge"></span><span class="case-hinge"></span></div>'+
- '<section class="case-controls">'+screws+'<div id="normal-controls"><div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light">'+lampArt+'</span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button type="button" id="jail" aria-label="Uzlauzt kodu" title="Uzlauzt kodu">'+unlockArt+'</button></div></div><div id="wire-controls" hidden></div><div id="gift-lock" class="gift-lock" hidden aria-hidden="true"></div><span class="case-handle" aria-hidden="true"></span></section></div>')
+ '<section class="case-controls">'+screws+'<div id="normal-controls"><div class="case-switches">'+letters.map((letter,i)=>'<button type="button" class="case-switch" aria-label="Atbilde '+letter+'"><span class="switch-light">'+lampArt+'</span>'+leverArt+'<span class="switch-plate">'+letter+'</span></button>').join('')+'</div><div class="case-jail-frame"><button type="button" id="jail" aria-label="Uzlauzt kodu" title="Uzlauzt kodu">'+unlockArt+'</button><div id="gift-lock" class="gift-lock" aria-hidden="true">'+window.giftLockArt+'</div></div></div><div id="wire-controls" hidden></div><span class="case-handle" aria-hidden="true"></span></section></div>')
  $('#jail').onclick=requestJail
  $('#back-question').onclick=closeJail
  next();update();tick=setInterval(update,50)
