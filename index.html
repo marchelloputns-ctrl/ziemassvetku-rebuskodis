@@ -322,7 +322,6 @@ body.case-active header{padding:9px 3vw 5px}
 /* Home screen: one center line for the emblem, eyebrow, title and actions. */
 body:not(.online) main{width:min(94%,760px);padding:clamp(12px,3vh,28px) 0}
 .home-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;width:100%;margin-inline:auto}
-.home-emblem{display:block;width:clamp(64px,9vw,86px);height:auto;aspect-ratio:1;margin:0 auto 15px;flex:none;transform:translateX(-10px)}
 .home-hero .tag{display:grid;grid-template-columns:clamp(30px,6vw,62px) auto clamp(30px,6vw,62px);align-items:center;justify-content:center;gap:12px;width:fit-content;margin:0 auto;line-height:1.5}
 .home-hero .tag:before,.home-hero .tag:after{width:100%;margin:0}
 .home-hero h1{display:flex;flex-direction:column;align-items:center;gap:.07em;margin:19px auto 0;width:100%;font-size:clamp(29px,9.5vw,82px);font-weight:400;line-height:1.05;letter-spacing:-.04em}
@@ -341,7 +340,7 @@ body:not(.online) main{width:min(94%,760px);padding:clamp(12px,3vh,28px) 0}
 header .corner-control,footer .corner-control{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:148px;min-height:34px;padding:6px 12px;font:12px/1.35 system-ui,sans-serif;letter-spacing:.3px}
 .corner-control .corner-symbol{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;font:14px/1 system-ui,sans-serif;letter-spacing:0}
 .corner-control .corner-label{display:block;line-height:1.35;white-space:nowrap}
-@media(max-width:440px){.home-hero .tag{gap:9px}.home-hero h1{margin-top:16px}.home-hero p{margin:18px auto 20px}.home-emblem{margin-bottom:12px}header .corner-control,footer .corner-control{min-width:142px}}
+@media(max-width:440px){.home-hero .tag{gap:9px}.home-hero h1{margin-top:16px}.home-hero p{margin:18px auto 20px}header .corner-control,footer .corner-control{min-width:142px}}
 /* Fine woodgrain beneath the answer hardware, not the CRT or wire board. */
 .case-shell:not(.jail-mode) .case-controls::before{content:'';position:absolute;inset:1px;z-index:-1;border-radius:inherit;pointer-events:none;background:url("quiz-assets/wood-grain.webp") center center/100% 100% no-repeat;filter:grayscale(1) invert(1) sepia(1) saturate(1.7);mix-blend-mode:screen;opacity:.22}
 /* User's frozen-screen effect, scoped to the one-time ice challenge. */
@@ -545,6 +544,69 @@ illustrationNumbers.forEach((numbers,group)=>numbers.forEach((n,i)=>{
 }))
 // Preload on the home screen so the timer never waits on the image.
 if(typeof Image!=='undefined')for(let n=1;n<=46;n++){const image=new Image();image.src=imagePath(n)}
+// New illustrated rounds: authentic flag shapes and two original artwork sheets.
+const star=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r*.381966:r;return (cx+Math.cos(a)*d).toFixed(3)+','+(cy+Math.sin(a)*d).toFixed(3)}).join(' ')
+const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'
+const poly=(points,fill)=>'<polygon points="'+points+'" fill="'+fill+'"/>'
+const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'
+const crossFlag=(w,h,base,outer,inner,x,y,thick,small)=>rect(0,0,w,h,base)+rect(x,0,thick,h,outer)+rect(0,y,w,thick,outer)+rect(x+(thick-small)/2,0,small,h,inner)+rect(0,y+(thick-small)/2,w,small,inner)
+const flagQuestion=(a,w,h,art)=>({cat:'Karogi',q:'Kuras valsts karogs tas ir?',a,img:'<svg class="flag" role="img" aria-label="Valsts karogs" viewBox="0 0 '+w+' '+h+'">'+art+'</svg>'})
+const flagWhite='#fdfdfd',flagRed='#ce1126'
+const stripe=(n,w,h,a,b)=>Array.from({length:n},(_,i)=>rect(0,i*h/n,w,h/n,i%2?b:a)).join('')
+const smallCross=(x,y)=>'<path d="M'+(x-1.6)+' '+(y-5.3)+'H'+(x+1.6)+'L'+(x+1.1)+' '+(y-1.1)+'L'+(x+5.3)+' '+(y-1.6)+'V'+(y+1.6)+'L'+(x+1.1)+' '+(y+1.1)+'L'+(x+1.6)+' '+(y+5.3)+'H'+(x-1.6)+'L'+(x-1.1)+' '+(y+1.1)+'L'+(x-5.3)+' '+(y+1.6)+'V'+(y-1.6)+'L'+(x-1.1)+' '+(y-1.1)+'Z" fill="#ff0000"/>'
+bank[3].push(
+ flagQuestion(['Norvēģijas','Islandes','Dānijas'],22,16,crossFlag(22,16,'#ba0c2f',flagWhite,'#00205b',6,6,4,2)),
+ flagQuestion(['Islandes','Norvēģijas','Somijas'],25,18,crossFlag(25,18,'#02529c',flagWhite,'#dc1e35',7,7,4,2)),
+ flagQuestion(['Grieķijas','Urugvajas','Izraēlas'],13.5,9,stripe(9,13.5,9,'#0d5eaf',flagWhite)+rect(0,0,5,5,'#0d5eaf')+rect(2,0,1,5,flagWhite)+rect(0,2,5,1,flagWhite)),
+ flagQuestion(['Jamaikas','Dienvidāfrikas','Tanzānijas'],200,100,rect(0,0,200,100,'#fed100')+poly('16.8,0 183.2,0 100,41.6','#009b3a')+poly('16.8,100 183.2,100 100,58.4','#009b3a')+poly('0,8.4 83.2,50 0,91.6','#000')+poly('200,8.4 116.8,50 200,91.6','#000')),
+ flagQuestion(['Čehijas','Slovākijas','Slovēnijas'],150,100,rect(0,0,150,50,flagWhite)+rect(0,50,150,50,'#d7141a')+poly('0,0 75,50 0,100','#11457e')),
+ flagQuestion(['Bangladešas','Pakistānas','Japānas'],100,60,rect(0,0,100,60,'#006a4e')+circle(45,30,20,'#f42a41')),
+ flagQuestion(['Seišelu','Maurīcijas','Maldīvijas'],200,100,poly('0,0 66.667,0 0,100','#003d88')+poly('66.667,0 133.333,0 0,100','#fcd856')+poly('133.333,0 200,0 200,33.333 0,100','#d62828')+poly('200,33.333 200,66.667 0,100',flagWhite)+poly('200,66.667 200,100 0,100','#007a3d')),
+ flagQuestion(['Gruzijas','Armēnijas','Šveices'],150,100,rect(0,0,150,100,flagWhite)+rect(65,0,20,100,'#f00')+rect(0,40,150,20,'#f00')+smallCross(32.5,20)+smallCross(117.5,20)+smallCross(32.5,80)+smallCross(117.5,80)),
+ flagQuestion(['Ziemeļmaķedonijas','Melnkalnes','Albānijas'],200,100,rect(0,0,200,100,'#d20000')+['0,0 22,0','88,0 112,0','178,0 200,0','200,38 200,62','200,100 178,100','112,100 88,100','22,100 0,100','0,62 0,38'].map(p=>poly('100,50 '+p,'#ffe600')).join('')+circle(100,50,13,'#d20000')+circle(100,50,10,'#ffe600')),
+ flagQuestion(['Panamas','Kostarikas','Dominikānas Republikas'],150,100,rect(0,0,150,100,flagWhite)+rect(75,0,75,50,'#da121a')+rect(0,50,75,50,'#072357')+poly(star(37.5,25,10),'#072357')+poly(star(112.5,75,10),'#da121a')),
+ flagQuestion(['Kubas','Puertoriko','Čīles'],200,100,stripe(5,200,100,'#002a8f',flagWhite)+poly('0,0 86.6,50 0,100','#cb1515')+poly(star(28.867,50,15),flagWhite)),
+ flagQuestion(['Dienvidāfrikas','Kenijas','Zimbabves'],150,100,rect(0,0,150,50,'#de3831')+rect(0,50,150,50,'#002395')+'<path d="M-10 -6.667L75 50H160M-10 106.667L75 50" fill="none" stroke="#fff" stroke-width="33.333" stroke-linejoin="round"/>'+poly('0,0 75,50 0,100','#ffb612')+poly('0,12 57,50 0,88','#000')+'<path d="M-10 -6.667L75 50H160M-10 106.667L75 50" fill="none" stroke="#007a4d" stroke-width="20" stroke-linejoin="round"/>')
+)
+const extraArt=(n)=>{
+ const src='quiz-assets/extra-'+String(n).padStart(2,'0')+'.webp'
+ return '<div class="photo-backdrop" aria-hidden="true" style="background-image:url('+src+')"></div><img class="quiz-photo" src="'+src+'" alt="Jautājuma ilustrācija" decoding="async">'
+}
+const illustrated=(cat,rows)=>rows.map(([n,q,...a])=>({cat,q,a,img:extraArt(n)}))
+bank.push(illustrated('Kultūra',[
+ [1,'Ko japāņi dara tradicionālajā hanami laikā?','Vēro ķiršu ziedus','Laiž debesīs laternas','Rīko pūķu sacensības'],
+ [2,'Kurā valstī īpaši plaši svin Mirušo dienu (Día de los Muertos)?','Meksikā','Brazīlijā','Argentīnā'],
+ [3,'Kurā Itālijas pilsētā notiek slavenais karnevāls ar greznām maskām?','Venēcijā','Florencē','Neapolē'],
+ [4,'Ar kuru valsti visbiežāk saista tradicionālos kiltus?','Skotiju','Īriju','Velsu'],
+ [5,'Kura valsts ir īpaši slavena ar savu pirts jeb saunas kultūru?','Somija','Beļģija','Spānija'],
+ [6,'Kā sauc raksturīgās apgleznotās keramiskās flīzes, ar kurām rotā ēkas Portugālē?','Azulejo','Mozaīkas','Freskas'],
+ [23,'Ar kuru Itālijas pilsētu saista picas “Margherita” izcelsmi?','Neapoli','Milānu','Venēciju']
+]))
+bank[1].push(...illustrated('Ģeogrāfija',[
+ [7,'Kura senā civilizācija uzcēla Maču Pikču?','Inki','Maiji','Acteki'],
+ [8,'Kā sauc jūras šaurumu, kas Stambulā atdala Eiropu no Āzijas?','Bosfors','Dardaneļi','Gibraltārs'],
+ [9,'Kurā pilsētā atrodas slavenais vēsturiskais kanālu loks ar šaurām tirgotāju mājām?','Amsterdamā','Briselē','Kopenhāgenā'],
+ [10,'Kurai valstij pieder Santorīni sala?','Grieķijai','Itālijai','Horvātijai'],
+ [11,'Kura upe izveidojusi Lielo kanjonu ASV?','Kolorādo','Misisipi','Misūri'],
+ [12,'Uz kuras Japānas salas atrodas Fudzi kalns?','Honsju','Hokaido','Kjusju']
+]))
+bank[2].push(...illustrated('Zinātne un daba',[
+ [18,'No kā galvenokārt sastāv Saturna gredzeni?','Ledus un iežu daļiņām','Šķidra ūdens','Karstas lavas'],
+ [19,'Kas izraisa pērkona skaņu?','Strauja sakarsušā gaisa izplešanās','Mākoņu savstarpēja sadursme','Lietus pilienu triecieni'],
+ [20,'Kuras ķermeņa daļas hameleons var kustināt neatkarīgi vienu no otras?','Acis','Ausis','Nāsis']
+]))
+bank.push(illustrated('Kino un popkultūra',[
+ [13,'Uz kuras planētas uzauga Lūks Skaivokers filmās “Zvaigžņu kari”?','Tatuīnas','Nabū','Hotas'],
+ [14,'Kura “Zvaigžņu karu” filma pirmā nonāca kinoteātros 1977. gadā?','IV epizode','I epizode','V epizode'],
+ [15,'Kā sauc burvju skolu, kurā mācās Harijs Poters?','Cūkkārpa','Durmštranga','Bobatona'],
+ [16,'Kurā okeānā notiek filmas “Titāniks” slavenais ceļojums?','Atlantijas okeānā','Klusajā okeānā','Indijas okeānā'],
+ [17,'Kurš hobits uzņemas nogādāt Vienīgo gredzenu Mordorā?','Frodo','Bilbo','Merijs'],
+ [21,'Kā sauc videospēli, kurā krītoši ģeometriski klucīši jāsavieto pilnās rindās?','Tetris','Pac-Man','Space Invaders'],
+ [22,'Kurā Londonas ielā dzīvo detektīvs Šerloks Holmss?','Beikerstrītā','Oksfordstrītā','Flītstrītā'],
+ [24,'Kuras grupas solists bija Fredijs Merkūrijs?','Queen','ABBA','The Beatles']
+]))
+if(typeof Image!=='undefined')for(let n=1;n<=24;n++){const image=new Image();image.src='quiz-assets/extra-'+String(n).padStart(2,'0')+'.webp'}
+
 </script>
 <script>
 // Lietošana: davanuSpele(slēdzenesElements, () => { /* atslēga ievietota */ });
@@ -835,8 +897,7 @@ function home(){
  stopIce();
  document.body.classList.remove('online','case-active');phase='home';clearInterval(tick);clearTimeout(delay)
  $('#settings').hidden=false
- let flake='<svg class="home-emblem" aria-hidden="true" width="86" height="86" viewBox="-50 -50 100 100" fill="none" stroke="#efcf94" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -11 9.526 -5.5 9.526 5.5 0 11 -9.526 5.5 -9.526 -5.5Z"/>'+Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')"><path d="M0 -11V-44M-8 -37L0 -29 8 -37M-12 -28L0 -16 12 -28"/><circle cx="0" cy="-46" r="2"/></g>').join('')+'</svg>'
- render('<section class="home-hero">'+flake+'<div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi iekļuvis sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
+ render('<section class="home-hero"><div class="tag">Misija:</div><h1><span>Ziemassvētku</span> <i>Rēbuskodis</i></h1><p>Atbildi uz jautājumiem un atšifrē trīs ciparus, pirms rūķi pamana, ka esi iekļuvis sistēmā!</p><button class="primary" id="start"><span>Spēlēt</span><span class="home-arrow" aria-hidden="true">→</span></button><button class="link" id="rules">Kā spēlēt?</button></section>')
  $('#start').onclick=start
  $('#rules').onclick=()=>{
  modal.innerHTML='<h2>Kā spēlēt?</h2><p>Tev ir '+limit+' sekundes. Izvēlies atbildi, nospiežot A, B vai C slēdzi (vai attiecīgo tastatūras taustiņu).</p><p>Katra cipara atšifrēšanai nepieciešamas 10 pareizas atbildes. Par pareizu atbildi iegūsti 5 sekundes, bet par nepareizu zaudē 10 sekundes. Iegūtais progress paliek!</p><p>Pēc pirmā cipara atšifrēšanas ekrāns aizsals: izgreb figūru, lai turpinātu. Laiks turpina ritēt. Pēc otrā cipara atšifrēšanas seko atslēgai un atrodi to zem dāvanas, kamēr laiks turpina ritēt. Atklāj visus trīs ciparus, lai uzvarētu. Vienu reizi vari apiet sistēmu nospiežot atvērtās slēdzenes ikonu: apstiprini izvēli, seko pavedienam un izvēlies drošo vadu, lai atklātu ciparu. Nepareizs vads nozīmē tūlītēju zaudējumu.</p><button class="primary">Sapratu</button>'
@@ -854,7 +915,7 @@ function start(){
  code=custom||String(Math.floor(Math.random()*1000)).padStart(3,'0')
  let groups=bank.map(shuffle)
  const photoIndex=groups[0].findIndex(q=>q.img)
- deck=shuffle([groups[0].splice(photoIndex,1)[0],groups[3].pop(),groups[Math.random()<.65?1:2].pop()])
+ deck=shuffle([groups[0].splice(photoIndex,1)[0],groups[3].pop(),groups[Math.random()<.65?1:2].pop(),groups[4].pop(),groups[5].pop()])
  while(groups.some(g=>g.length))deck.push(...shuffle(groups.filter(g=>g.length).map(g=>g.pop())))
  index=hits=progress=0;jailUsed=false;puzzle=null;bell(440,660)
  render('<div class="panel"><div class="tag">Ziemeļpola serveris</div><pre></pre><button class="link">Izlaist →</button></div>')
@@ -1087,5 +1148,6 @@ function finish(win,reason='time'){
 addEventListener('keydown',e=>{if(e.repeat||phase!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;let key=e.key.toUpperCase();if(modal.open){if(key==='J'||key==='N'){e.preventDefault();confirmJail(key==='J')}return}let i=/^[123]$/.test(key)?+key-1:letters.indexOf(key);if(i>=0){e.preventDefault();document.querySelectorAll('.case-switch')[i]?.click()}})
 home()
 </script></html>
+
 
 
