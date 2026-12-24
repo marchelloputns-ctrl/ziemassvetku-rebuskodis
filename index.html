@@ -47,7 +47,7 @@ pre{white-space:pre-wrap;text-align:left;max-width:340px;margin:26px auto;color:
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:600px),(max-height:740px){header,footer{padding:10px 4vw;letter-spacing:1px;font-size:10px}main{padding:6px 0}.slots{margin:8px auto 12px}.choice{padding:9px 12px;margin-top:6px}h2{margin:14px 0}.track{margin-bottom:14px}.flag{width:90px}p{font-size:15px}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.online .grid{opacity:1;background:repeating-linear-gradient(130deg,transparent 0 7px,#00151244 7px 9px),linear-gradient(#021b1ba1,#00100dd9),repeating-linear-gradient(90deg,#35fada45 0 1px,transparent 1px 42px),repeating-linear-gradient(#35fada45 0 1px,transparent 1px 42px)}
+/* Keep the same winter forest and subtle texture throughout the game. */
 .online .panel{border-color:#5bfbd669;box-shadow:0 0 45px #12ffcc12,inset 0 0 40px #22f7bd07}
 .online .slot:not(.done){animation:roll .24s linear infinite}
 @keyframes roll{50%{text-shadow:1px 3px 4px #59ffd799,-1px -3px 4px #59ffd799}}
@@ -92,12 +92,7 @@ body.online main{width:min(94%,760px)}
 /* Flat open case, with the original winter palette and a CRT display. */
 body.case-active main{width:min(96%,880px);padding:4px 0 15px}
 body.case-active header{padding:9px 3vw 5px}
-body.case-active .grid{
- background-color:#032820;
- background-image:linear-gradient(90deg,#56e8ba0b 1px,transparent 1px),linear-gradient(#56e8ba0b 1px,transparent 1px),radial-gradient(ellipse at 50% 40%,#00221b00,#00130fa0);
- background-size:24px 24px,24px 24px,100% 100%;
- opacity:1
-}
+
 .case-shell{--case-line:#6cf4cf;--case-dim:#66e8c591;--case-ink:#001e18;position:relative;text-align:center;padding-bottom:19px;color:#fff4d8}
 .case-lid,.case-controls{position:relative;border:2px solid var(--case-line);background:#04261eea;box-shadow:0 0 16px #2effc619,inset 0 0 26px #00241e;isolation:isolate}
 .case-lid{border-radius:29px 29px 8px 8px;padding:20px 24px 18px}
@@ -341,6 +336,8 @@ header .corner-control,footer .corner-control{display:inline-flex;align-items:ce
 .corner-control .corner-symbol{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;font:14px/1 system-ui,sans-serif;letter-spacing:0}
 .corner-control .corner-label{display:block;line-height:1.35;white-space:nowrap}
 @media(max-width:440px){.home-hero .tag{gap:9px}.home-hero h1{margin-top:16px}.home-hero p{margin:18px auto 20px}.home-emblem{margin-bottom:12px}header .corner-control,footer .corner-control{min-width:142px}}
+/* Fine woodgrain beneath the answer hardware, not the CRT or wire board. */
+.case-shell:not(.jail-mode) .case-controls::before{content:'';position:absolute;inset:1px;z-index:-1;border-radius:inherit;pointer-events:none;background:url("quiz-assets/wood-grain.webp") center center/100% 100% no-repeat;filter:grayscale(1) invert(1) sepia(1) saturate(1.7);mix-blend-mode:screen;opacity:.22}
 </style>
 <canvas id="scene"></canvas><div class="grid"></div><canvas id="snow"></canvas>
 <header><button id="audio" class="corner-control"><span class="corner-symbol" aria-hidden="true">♫</span><span class="corner-label" id="audio-label">Skaņa ieslēgta</span></button></header>
